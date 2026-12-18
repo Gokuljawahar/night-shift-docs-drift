@@ -43,7 +43,7 @@ export function sonarClient(cfg, log) {
     /** Wait until analysis of the PR exists, then return {status, conditions}. */
     async qualityGate(prNumber) {
       const deadline = Date.now() + cfg.sonarTimeoutMs;
-      const q = `projectKey=${encodeURIComponent(cfg.sonarProject)}&pullRequest=${prNumber}`;
+      const q = `projectKey=${encodeURIComponent(cfg.targetSonarProject)}&pullRequest=${prNumber}`;
       while (Date.now() < deadline) {
         const r = await get(`/api/qualitygates/project_status?${q}`, [404]);
         const ps = r.status === 200 ? r.body?.projectStatus : null;
@@ -123,7 +123,7 @@ export function tirionRun(cfg, log, cwd, prompt) {
   return withRetry(
     () =>
       new Promise((resolve, reject) => {
-        execFile("tirion", ["--prompt", prompt, ...cfg.tirionArgs], { cwd, timeout: cfg.tirionTimeoutMs, maxBuffer: 64 * 1024 * 1024, windowsHide: true }, (err, stdout, stderr) => {
+        execFile(cfg.tirionPath, ["--prompt", prompt, ...cfg.tirionArgs], { cwd, timeout: cfg.tirionTimeoutMs, maxBuffer: 64 * 1024 * 1024, windowsHide: true }, (err, stdout, stderr) => {
           if (err) {
             const e = new Error(`tirion failed: ${String(stderr || err.message).slice(0, 500)}`);
             if (/429|rate.?limit/i.test(String(stderr))) e.status = 429;
@@ -138,11 +138,15 @@ export function tirionRun(cfg, log, cwd, prompt) {
 }
 
 /** One model call through an Omega agent, with retry/backoff. */
-export function askModel(cfg, log, name, instructions, input) {
+export function omegaAgent(cfg, id, instructions, handoffs = []) {
   const [vendor] = cfg.model.split(":");
   const envName = { openai: "OPENAI_API_KEY", anthropic: "ANTHROPIC_API_KEY", google: "GOOGLE_API_KEY", gemini: "GEMINI_API_KEY" }[vendor];
   if (envName && !process.env[envName]) process.env[envName] = cfg.modelApiKey;
-  const spec = agent({ name, instructions, model: cfg.model });
+  return agent({ id, name: id[0].toUpperCase() + id.slice(1), instructions, model: cfg.model, handoffs });
+}
+
+export function askModel(cfg, log, name, instructions, input) {
+  const spec = omegaAgent(cfg, name.toLowerCase(), instructions);
   return withRetry(async () => {
     const out = await runAgent(spec, input);
     const text = typeof out.content === "string" ? out.content : JSON.stringify(out.content);

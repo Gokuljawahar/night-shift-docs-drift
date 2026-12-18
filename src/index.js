@@ -1,76 +1,97 @@
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
-import { FileOmegaDurableTaskJournalStore, runOmegaDurableTaskEpoch } from "@future-agi/omega-core";
-import { fixer, gatekeeper, scout } from "./agents.js";
+import { fixer, gatekeeper, handoff, scout } from "./agents.js";
 import { githubClient, gitClient, sonarClient } from "./clients.js";
-import { loadConfig } from "./config.js";
+import { loadConfig, parseHours } from "./config.js";
+import { createStepRunner } from "./durable.js";
 import { createLogger } from "./log.js";
 import { reporter } from "./reporter.js";
 import { State } from "./state.js";
 
 const TASK_ID = "docs-drift";
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const FINISHED = ["merged", "flagged", "failed"];
 
 async function main() {
   const cfg = loadConfig();
+  cfg.hours = parseHours(process.argv.slice(2));
   const log = createLogger(cfg.runsDir, cfg.secrets);
   const state = new State(cfg.stateDir, log);
   mkdirSync(cfg.stateDir, { recursive: true });
-  const journal = new FileOmegaDurableTaskJournalStore(join(cfg.stateDir, "journal.jsonl"));
+  const step = createStepRunner({ journalFile: join(cfg.stateDir, "journal.jsonl"), taskId: TASK_ID, log });
 
-  /** Run one saved step: replayed from the journal if it already succeeded before a crash. */
-  async function step(epochId, stepId, handler) {
-    const receipt = await runOmegaDurableTaskEpoch({
-      taskId: TASK_ID,
-      epochId,
-      journal,
-      steps: [{ stepId, stepKind: "activity", handler: async () => ({ result: (await handler()) ?? null }) }]
-    });
-    const s = receipt.steps[0];
-    if (s.status !== "succeeded") throw new Error(s.error || `step ${epochId} failed`);
-    if (s.replayed) log.info("resume", `${epochId}: replayed from journal, not redone`);
-    return s.result;
-  }
-
+  // A resumed run keeps its original deadline.
+  const resumed = state.data.running && state.data.deadline;
   state.begin();
+  if (!resumed) state.data.deadline = cfg.hours ? Date.now() + cfg.hours * 3_600_000 : null;
+  state.save();
+  const deadline = state.data.deadline;
   const gh = githubClient(cfg, log);
   const sonar = sonarClient(cfg, log);
   const git = gitClient(cfg, log);
-  try {
+
+  while (true) {
+    state.data.cycle = (state.data.cycle ?? 0) + (state.data.cycleOpen ? 0 : 1);
+    state.data.cycleOpen = true;
+    state.save();
+    log.info("cycle", `cycle ${state.data.cycle} starting${deadline ? `, deadline ${new Date(deadline).toISOString()}` : ""}`);
+    try {
+      await cycle();
+    } catch (err) {
+      state.event("crash", `cycle ${state.data.cycle} aborted: ${err.message}`);
+      log.error("run", err.message);
+      process.exitCode = 1;
+    }
+    state.data.cycleOpen = false;
+    state.save();
+    handoff(log, "scout", "reporter", `cycle ${state.data.cycle} finished`);
+    reporter({ cfg, log, state });
+    if (!deadline || Date.now() + cfg.cyclePauseMs >= deadline) break;
+    log.info("cycle", `sleeping ${cfg.cyclePauseMs / 60_000} min before the next cycle`);
+    await sleep(cfg.cyclePauseMs);
+  }
+  state.end();
+
+  /** One pass: rescan from the latest base, then fix and gate each new item. */
+  async function cycle() {
     const base = cfg.baseBranch || (await gh.defaultBranch());
     await git.ensureClone(base);
 
-    // Agent 1: Scout
     if (!state.data.scoutDone) {
       state.data.scannedDocs ??= [];
+      state.data.cycleAdded ??= 0;
       await scout({
         cfg, log, repoDir: git.dir,
-        addItem: (it) => state.data.items && Object.keys(state.data.items).length < cfg.maxItems && state.addItem(it),
+        // MAX_ITEMS caps new items per cycle; finished items stay in state and are never re-added.
+        addItem: (it) => {
+          if (state.data.cycleAdded >= cfg.maxItemsPerCycle) return false;
+          const added = state.addItem(it);
+          if (added) { state.data.cycleAdded++; state.save(); }
+          return added;
+        },
         isDocDone: (d) => state.data.scannedDocs.includes(d),
         markDocDone: (d) => { state.data.scannedDocs.push(d); state.save(); }
       });
       state.data.scoutDone = true;
       state.save();
     } else {
-      log.info("scout", "already complete, skipping");
+      log.info("scout", "already complete this cycle, skipping");
     }
 
-    // Agents 2 and 3 per item; a failing item is flagged and the loop moves on.
+    // Fixer and Gatekeeper per item; a failing item is flagged and the loop moves on.
     for (const item of state.items()) {
-      if (["merged", "flagged", "failed"].includes(item.status)) continue;
-      await processItem(item);
+      if (FINISHED.includes(item.status)) continue;
+      await processItem(item, base);
     }
-  } catch (err) {
-    state.event("crash", `run aborted: ${err.message}`);
-    log.error("run", err.message);
-    process.exitCode = 1;
-  } finally {
-    // Agent 4: Reporter always runs
-    reporter({ cfg, log, state });
-    state.end();
+
+    // Reset per cycle so the next cycle rescans the docs.
+    state.data.scoutDone = false;
+    state.data.scannedDocs = [];
+    state.data.cycleAdded = 0;
+    state.save();
   }
 
-  async function processItem(item) {
-    const base = cfg.baseBranch || (await gh.defaultBranch());
+  async function processItem(item, base) {
     let note = item.failureNote;
     while (item.attempts < cfg.maxItemAttempts) {
       const pass = item.gatePass ?? 1;
@@ -83,7 +104,7 @@ async function main() {
         state.update(item.id, { status: "fixed", branch }, "branch pushed");
         const res = await step(`${tag}-gate`, "gate", async () => {
           state.update(item.id, { status: "gating" }, "opening PR / waiting for SonarQube");
-          return await gatekeeper({ log, gh, sonar, item, branch, base });
+          return await gatekeeper({ log, gh, sonar, item, branch, base, pass });
         });
         if (res.merged) {
           state.update(item.id, { status: "merged", pr: res.pr }, "merged");

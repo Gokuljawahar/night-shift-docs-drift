@@ -16,25 +16,30 @@ Progress is saved to disk after every step, so a killed process resumes from its
 
 ## Setup
 
-Requires Node.js 22.18+, `git`, and the `tirion` CLI on your PATH.
+Requires Node.js 22.18+, `git`, and the `tirion` CLI (set its absolute path in `TIRION_PATH`).
 
 ```sh
 npm install
 cp .env.example .env   # then fill in the values
-npm start
+npm start                  # one cycle
+npm start -- --hours 7     # keep cycling until the deadline
 ```
+
+With `--hours N` the run loops: after each pass over the docs it rescans from the latest base branch (finished items are kept and never redone), sleeps `CYCLE_PAUSE_MINUTES`, and writes the morning report after every cycle and at the end. `MAX_ITEMS` caps new items per cycle.
 
 `.env` values (see `.env.example`; never commit `.env`):
 
 | Variable | Purpose |
 |---|---|
 | `GITHUB_TOKEN` | Token with repo access to `TARGET_REPO` (push, PRs, merge) |
-| `SONAR_TOKEN`, `SONAR_ORGANIZATION`, `SONAR_PROJECT_KEY` | SonarQube Cloud analysis of `TARGET_REPO` (PR analysis must be enabled) |
+| `SONAR_TOKEN`, `SONAR_ORGANIZATION`, `SONAR_PROJECT_KEY` | SonarQube Cloud credentials and project |
+| `TARGET_SONAR_PROJECT_KEY` | SonarQube Cloud project of `TARGET_REPO`; Gatekeeper reads its PR quality gate (PR analysis must be enabled) |
+| `TIRION_PATH` | Absolute path to the tirion executable |
 | `TARGET_REPO` | `owner/name` of the yargs fork to fix |
 | `MODEL_API_KEY`, `MODEL` | API key and `vendor:model` used by Scout |
-| Optional | `SONAR_HOST_URL`, `BASE_BRANCH`, `MAX_ITEMS`, `MAX_ITEM_ATTEMPTS`, `SONAR_TIMEOUT_MINUTES`, `SONAR_POLL_SECONDS`, `TIRION_EXTRA_ARGS`, `TIRION_TIMEOUT_MINUTES`, `WORK_DIR` |
+| Optional | `SONAR_HOST_URL`, `BASE_BRANCH`, `CYCLE_PAUSE_MINUTES`, `MAX_ITEMS` (per cycle), `MAX_ITEM_ATTEMPTS`, `SONAR_TIMEOUT_MINUTES`, `SONAR_POLL_SECONDS`, `TIRION_EXTRA_ARGS`, `TIRION_TIMEOUT_MINUTES`, `WORK_DIR` |
 
-How a run works: Scout scans the clone in `workspace/` and records work items; for each item Fixer runs `tirion --prompt` on branch `docs-drift/<id>`; Gatekeeper opens a PR, waits for SonarQube, and merges only if the quality gate passes (one retry, then the item is flagged). Reporter writes `runs/report-YYYY-MM-DD.md`.
+How a run works: Scout scans the clone in `workspace/` and records work items; for each item Fixer runs `tirion --prompt --mode build --prompt-permission-mode allow-and-record` (git tools denied, only Fixer commits) on branch `docs-drift/<id>`; Gatekeeper opens a PR, waits for SonarQube, and merges only if the quality gate passes (one retry, then the item is flagged). Reporter writes `runs/report-YYYY-MM-DD.md`. The four agents are Omega agents with declared handoffs (Scout -> Fixer -> Gatekeeper -> Reporter); each handoff is logged.
 
 Crash safety: state is saved atomically to `state/state.json` and each fix/gate step is journaled with Omega's durable-task journal (`state/journal.jsonl`). Re-run `npm start` after a kill and finished steps are replayed, not redone; the report lists resume events. Every step is logged with a timestamp to `runs/run-YYYY-MM-DD.log`. GitHub, SonarQube, git, Tirion and model calls retry with exponential backoff and honour `Retry-After` on 429s. An item that keeps failing is flagged in the report and the run moves on.
 

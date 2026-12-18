@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
-import { mkdtempSync } from "node:fs";
+import { spawn } from "node:child_process";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { parseItems } from "../src/agents.js";
-import { loadConfig, redact } from "../src/config.js";
+import { parseItems, walk } from "../src/agents.js";
+import { loadConfig, redact, trimTrailingSlashes } from "../src/config.js";
 import { parseRetryAfter, withRetry } from "../src/retry.js";
 import { State } from "../src/state.js";
 
@@ -58,7 +59,56 @@ test("parseItems extracts stable ids and ignores junk", () => {
 
 test("config requires values and redacts secrets", () => {
   assert.throws(() => loadConfig({}), /Missing required/);
-  const env = { GITHUB_TOKEN: "ghp_secretsecretsecretsecret1", SONAR_TOKEN: "sonarsecret", SONAR_ORGANIZATION: "o", SONAR_PROJECT_KEY: "p", TARGET_REPO: "a/b", MODEL_API_KEY: "modelkey123" };
+  const env = { GITHUB_TOKEN: "ghp_secretsecretsecretsecret1", SONAR_TOKEN: "sonarsecret", SONAR_ORGANIZATION: "o", SONAR_PROJECT_KEY: "p", TARGET_SONAR_PROJECT_KEY: "tp", TIRION_PATH: process.platform === "win32" ? "C:\\tirion\\tirion.exe" : "/usr/bin/tirion", TARGET_REPO: "a/b", MODEL_API_KEY: "modelkey123" };
   const cfg = loadConfig(env);
   assert.equal(redact("tok sonarsecret and modelkey123", cfg.secrets), "tok *** and ***");
+});
+
+test("trimTrailingSlashes strips only trailing slashes", () => {
+  assert.equal(trimTrailingSlashes("https://x.io///"), "https://x.io");
+  assert.equal(trimTrailingSlashes("https://x.io"), "https://x.io");
+  assert.equal(trimTrailingSlashes("///"), "");
+});
+
+test("walk skips only exact directory names", () => {
+  const dir = mkdtempSync(join(tmpdir(), "ns-walk-"));
+  for (const d of ["lib", "test", "node_modules", "latest", "contest"]) {
+    mkdirSync(join(dir, d));
+    writeFileSync(join(dir, d, "f.js"), "x");
+  }
+  const found = walk(dir, [".js"]).map((p) => p.slice(dir.length + 1).split(/[\\/]/)[0]).sort();
+  assert.deepEqual(found, ["contest", "latest", "lib"]);
+});
+
+test("config defaults: Tirion args deny git, per-target Sonar key, TIRION_PATH absolute", () => {
+  const env = { GITHUB_TOKEN: "g", SONAR_TOKEN: "s", SONAR_ORGANIZATION: "o", SONAR_PROJECT_KEY: "p", TARGET_SONAR_PROJECT_KEY: "tp", TARGET_REPO: "a/b", MODEL_API_KEY: "m", TIRION_PATH: process.platform === "win32" ? "C:\\t\\tirion.exe" : "/t/tirion" };
+  const cfg = loadConfig(env);
+  assert.deepEqual(cfg.tirionArgs.slice(0, 4), ["--mode", "build", "--prompt-permission-mode", "allow-and-record"]);
+  assert.ok(cfg.tirionArgs.includes("--deny-tool"));
+  assert.equal(cfg.targetSonarProject, "tp");
+  assert.throws(() => loadConfig({ ...env, TIRION_PATH: "tirion" }), /absolute/);
+});
+
+test("a process killed mid-run replays the finished step instead of redoing it", async () => {
+  const work = mkdtempSync(join(tmpdir(), "ns-kill-"));
+  const worker = new URL("./fixtures/step-worker.mjs", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1");
+  const launch = (mode) => {
+    const child = spawn(process.execPath, [worker], { env: { ...process.env, WORK: work, MODE: mode }, stdio: ["ignore", "pipe", "inherit"] });
+    let out = "";
+    child.stdout.on("data", (d) => { out += d; });
+    const exited = new Promise((r) => child.on("exit", r));
+    return { child, exited, output: () => out };
+  };
+  const first = launch("hang");
+  await new Promise((resolve, reject) => {
+    const t = setTimeout(() => reject(new Error("step a never finished")), 30_000);
+    first.child.stdout.on("data", () => { if (first.output().includes("STEP_DONE a")) { clearTimeout(t); resolve(); } });
+  });
+  first.child.kill("SIGKILL");
+  await first.exited;
+  const second = launch("finish");
+  await second.exited;
+  assert.match(second.output(), /replayed from journal/);
+  assert.match(second.output(), /ALL_DONE/);
+  assert.equal(readFileSync(join(work, "marker.txt"), "utf8"), "a\nb\n");
 });

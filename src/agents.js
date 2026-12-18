@@ -1,17 +1,20 @@
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
-import { askModel, tirionRun } from "./clients.js";
+import { askModel, omegaAgent, tirionRun } from "./clients.js";
 
 const read = (p) => readFileSync(p, "utf8");
 
-function walk(dir, exts, out = [], skip = /node_modules|\.git|build|coverage|test/) {
+const SKIP_DIRS = new Set(["test", "tests", "node_modules", ".git", "build", "coverage"]);
+
+export function walk(dir, exts, out = [], skip = SKIP_DIRS) {
   if (!existsSync(dir)) return out;
   for (const name of readdirSync(dir)) {
     const p = join(dir, name);
-    if (skip.test(name)) continue;
     const st = statSync(p);
-    if (st.isDirectory()) walk(p, exts, out, skip);
+    if (st.isDirectory()) {
+      if (!skip.has(name)) walk(p, exts, out, skip);
+    }
     else if (exts.some((e) => name.endsWith(e))) out.push(p);
   }
   return out;
@@ -43,6 +46,36 @@ export function docFiles(root) {
   return files.sort((a, b) => Number(/api\.md$/.test(b)) - Number(/api\.md$/.test(a)));
 }
 
+/** Who may hand work to whom: planner (Scout) -> solver (Fixer) -> verifier (Gatekeeper) -> Reporter. */
+export const HANDOFFS = {
+  scout: ["fixer", "reporter"],
+  fixer: ["gatekeeper"],
+  gatekeeper: ["fixer", "reporter"],
+  reporter: []
+};
+
+const ROLE_INSTRUCTIONS = {
+  scout: "You are Scout, the planner. Find documentation drift and hand each work item to Fixer.",
+  fixer: "You are Fixer, the solver. Fix one drift item on a branch with headless Tirion, then hand the branch to Gatekeeper.",
+  gatekeeper: "You are Gatekeeper, the verifier. Merge only when the SonarQube quality gate passes; otherwise hand back to Fixer once, else to Reporter.",
+  reporter: "You are Reporter. Summarise saved state into the morning report."
+};
+
+/** Real Omega agent specs for the team, with their declared handoff targets. */
+export function buildTeam(cfg) {
+  const team = {};
+  for (const id of Object.keys(HANDOFFS)) {
+    team[id] = omegaAgent(cfg, id, ROLE_INSTRUCTIONS[id], HANDOFFS[id]);
+  }
+  return team;
+}
+
+/** Explicit, logged handoff between two agents; refuses a route the team does not declare. */
+export function handoff(log, from, to, summary) {
+  if (!HANDOFFS[from]?.includes(to)) throw new Error(`handoff ${from} -> ${to} is not declared`);
+  log.info("handoff", `${from} -> ${to}: ${summary}`);
+}
+
 const SCOUT_PROMPT = `You are Scout, a documentation drift detector for the yargs CLI library.
 You get a digest of the source code (exports, JSDoc comments, option definitions) and ONE documentation file.
 Report only concrete, verifiable mismatches: a documented function/option/behaviour that does not exist, has a different name,
@@ -52,10 +85,12 @@ Do not report style issues or guesses. Reply with ONLY a JSON array (no prose, n
 Return [] when nothing is wrong. At most 8 items.`;
 
 export function parseItems(text) {
-  const m = String(text).match(/\[[\s\S]*\]/);
-  if (!m) return [];
+  const s = String(text);
+  const start = s.indexOf("[");
+  const end = s.lastIndexOf("]");
+  if (start < 0 || end <= start) return [];
   let arr;
-  try { arr = JSON.parse(m[0]); } catch { return []; }
+  try { arr = JSON.parse(s.slice(start, end + 1)); } catch { return []; }
   if (!Array.isArray(arr)) return [];
   return arr
     .filter((x) => x && typeof x.title === "string" && typeof x.file === "string" && typeof x.description === "string")
@@ -79,10 +114,15 @@ export async function scout({ cfg, log, repoDir, addItem, markDocDone, isDocDone
       continue;
     }
     const doc = read(file).slice(0, 40_000);
-    const answer = await askModel(cfg, log, "Scout", SCOUT_PROMPT, `SOURCE DIGEST:\n${digest}\n\nDOC FILE ${rel}:\n${doc}`);
+    const answer = await askModel(cfg, log, "Scout", SCOUT_PROMPT + "\n" + ROLE_INSTRUCTIONS.scout, `SOURCE DIGEST:\n${digest}\n\nDOC FILE ${rel}:\n${doc}`);
     const items = parseItems(answer);
     let added = 0;
-    for (const it of items) if (addItem(it)) added++;
+    for (const it of items) {
+      if (addItem(it)) {
+        added++;
+        handoff(log, "scout", "fixer", `${it.id} ${it.title}`);
+      }
+    }
     log.info("scout", `${rel}: ${items.length} mismatches found, ${added} new work items`);
     markDocDone(rel);
   }
@@ -102,6 +142,7 @@ export async function fixer({ cfg, log, git, item, base, failureNote }) {
   ].filter(Boolean).join("\n");
   log.info("fixer", `${item.id}: running tirion on branch ${branch}`);
   await tirionRun(cfg, log, git.dir, prompt);
+  handoff(log, "fixer", "gatekeeper", `${item.id} branch ${branch}`);
   if (await git.hasChanges()) {
     await git.commitAll(`docs: ${item.title}`);
   } else if (!(await git.aheadOfBase(base))) {
@@ -112,7 +153,7 @@ export async function fixer({ cfg, log, git, item, base, failureNote }) {
 }
 
 /** Agent 3: Gatekeeper. Opens the PR, waits for SonarQube, merges only on a passing gate. */
-export async function gatekeeper({ log, gh, sonar, item, branch, base }) {
+export async function gatekeeper({ log, gh, sonar, item, branch, base, pass = 1 }) {
   let pr = await gh.findPr(branch);
   if (!pr) {
     pr = await gh.openPr(branch, base, `docs: ${item.title}`, `Automated docs drift fix (${item.kind}).\n\n${item.description}\n\nEvidence: ${item.evidence}`);
@@ -126,7 +167,9 @@ export async function gatekeeper({ log, gh, sonar, item, branch, base }) {
   if (gate.status === "OK") {
     await gh.merge(pr.number, `docs: ${item.title}`);
     log.info("gatekeeper", `${item.id}: merged PR #${pr.number}`);
+    handoff(log, "gatekeeper", "reporter", `${item.id} merged as PR #${pr.number}`);
     return { pr: pr.number, merged: true };
   }
+  handoff(log, "gatekeeper", pass >= 2 ? "reporter" : "fixer", `${item.id} gate ${gate.status}`);
   return { pr: pr.number, merged: false, failed: gate.failed.join("; ") || gate.status };
 }
