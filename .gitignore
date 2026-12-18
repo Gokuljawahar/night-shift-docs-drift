@@ -2,4 +2,6 @@ node_modules/
 .env
 *.log.tmp
 state/
+workspace/
+runs/*.log
 .DS_Store

@@ -1,0 +1,32 @@
+{
+  "name": "night-shift-docs-drift",
+  "version": "1.0.0",
+  "description": "An overnight team of AI agents that keeps a repository's documentation in sync with its code. Built for the WeMakeDevs **Night Shift** hackathon. Built with **Tirion**, runs on **Omega**, and every change is gated by **SonarQube Cloud**.",
+  "main": "src/index.js",
+  "private": true,
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test test/*.test.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Gokuljawahar/night-shift-docs-drift.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/Gokuljawahar/night-shift-docs-drift/issues"
+  },
+  "homepage": "https://github.com/Gokuljawahar/night-shift-docs-drift#readme",
+  "dependencies": {
+    "@future-agi/omega-core": "^1.5.0",
+    "@future-agi/omega-memory": "^1.5.0",
+    "@future-agi/omega-sdk": "^1.5.0",
+    "dotenv": "^18.0.10"
+  }
+}
