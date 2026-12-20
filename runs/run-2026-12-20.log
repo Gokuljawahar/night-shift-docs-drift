@@ -169,3 +169,184 @@
 2026-12-20T17:56:02.937Z [ERROR] item: 29be39ad17 attempt 3/3: tirion made no changes
 2026-12-20T17:56:02.942Z [INFO] handoff: scout -> reporter: cycle 1 finished
 2026-12-20T17:56:02.946Z [INFO] reporter: wrote D:\NightShift\night-shift-docs-drift\runs\report-2026-12-20.md
+2026-12-20T18:02:32.749Z [INFO] cycle: cycle 1 starting, deadline 2026-12-20T18:26:32.746Z
+2026-12-20T18:02:36.861Z [INFO] handoff: scout -> fixer: cffd4b8785 Missing commandDir option in docs
+2026-12-20T18:02:36.865Z [INFO] handoff: scout -> fixer: 657910e45f Missing .parseAsync() documentation
+2026-12-20T18:02:36.865Z [INFO] scout: docs/api.md#1/6: 2 mismatches found, 2 new work items
+2026-12-20T18:02:38.220Z [INFO] scout: docs/api.md#2/6: 0 mismatches found, 0 new work items
+2026-12-20T18:02:40.381Z [INFO] handoff: scout -> fixer: fa658f0976 missing .defaults() in docs
+2026-12-20T18:02:40.385Z [INFO] handoff: scout -> fixer: facb55e02f missing .getCompletion() documentation
+2026-12-20T18:02:40.389Z [INFO] handoff: scout -> fixer: d2af5f7906 incorrect description of .fail() parameters
+2026-12-20T18:02:40.389Z [INFO] scout: docs/api.md#3/6: 3 mismatches found, 3 new work items
+2026-12-20T18:02:42.176Z [INFO] handoff: scout -> fixer: 7a22c4eb27 middleware parameters
+2026-12-20T18:02:42.181Z [INFO] handoff: scout -> fixer: 0866b07207 missing options in .option() docs
+2026-12-20T18:02:42.181Z [INFO] scout: docs/api.md#4/6: 2 mismatches found, 2 new work items
+2026-12-20T18:02:43.331Z [INFO] scout: docs/api.md#5/6: 0 mismatches found, 0 new work items
+2026-12-20T18:02:44.251Z [INFO] scout: docs/api.md#6/6: 0 mismatches found, 0 new work items
+2026-12-20T18:02:45.238Z [INFO] scout: README.md#1/13: 0 mismatches found, 0 new work items
+2026-12-20T18:02:46.091Z [INFO] scout: README.md#2/13: 0 mismatches found, 0 new work items
+2026-12-20T18:02:47.097Z [INFO] scout: README.md#3/13: 0 mismatches found, 0 new work items
+2026-12-20T18:02:47.906Z [INFO] scout: README.md#4/13: 0 mismatches found, 0 new work items
+2026-12-20T18:02:48.952Z [INFO] handoff: scout -> fixer: b74fb78047 hideBin signature and behavior
+2026-12-20T18:02:48.952Z [INFO] scout: README.md#5/13: 1 mismatches found, 1 new work items
+2026-12-20T18:02:49.876Z [INFO] scout: README.md#6/13: 0 mismatches found, 0 new work items
+2026-12-20T18:02:50.614Z [INFO] scout: README.md#7/13: 0 mismatches found, 0 new work items
+2026-12-20T18:02:51.216Z [INFO] scout: README.md#8/13: 0 mismatches found, 0 new work items
+2026-12-20T18:02:51.845Z [INFO] scout: README.md#9/13: 0 mismatches found, 0 new work items
+2026-12-20T18:02:52.542Z [INFO] scout: README.md#10/13: 0 mismatches found, 0 new work items
+2026-12-20T18:02:53.179Z [INFO] scout: README.md#11/13: 0 mismatches found, 0 new work items
+2026-12-20T18:02:53.695Z [INFO] scout: README.md#12/13: 0 mismatches found, 0 new work items
+2026-12-20T18:02:54.327Z [INFO] scout: README.md#13/13: 0 mismatches found, 0 new work items
+2026-12-20T18:02:55.119Z [INFO] scout: docs/advanced.md#1/27: 0 mismatches found, 0 new work items
+2026-12-20T18:02:55.741Z [INFO] scout: docs/advanced.md#2/27: 0 mismatches found, 0 new work items
+2026-12-20T18:02:56.313Z [INFO] scout: docs/advanced.md#3/27: 0 mismatches found, 0 new work items
+2026-12-20T18:02:57.036Z [INFO] scout: docs/advanced.md#4/27: 0 mismatches found, 0 new work items
+2026-12-20T18:02:57.937Z [INFO] handoff: scout -> fixer: bade3a81d9 Positional Argument Aliases
+2026-12-20T18:02:57.938Z [INFO] scout: docs/advanced.md#5/27: 1 mismatches found, 1 new work items
+2026-12-20T18:02:58.577Z [INFO] scout: docs/advanced.md#6/27: 0 mismatches found, 0 new work items
+2026-12-20T18:02:59.200Z [INFO] scout: docs/advanced.md#7/27: 0 mismatches found, 0 new work items
+2026-12-20T18:02:59.785Z [INFO] scout: docs/advanced.md#8/27: 0 mismatches found, 0 new work items
+2026-12-20T18:03:00.294Z [INFO] scout: docs/advanced.md#9/27: 0 mismatches found, 0 new work items
+2026-12-20T18:03:00.792Z [INFO] scout: docs/advanced.md#10/27: 0 mismatches found, 0 new work items
+2026-12-20T18:03:01.466Z [INFO] handoff: scout -> fixer: c0c21cb060 commandDir visit option
+2026-12-20T18:03:01.466Z [INFO] scout: docs/advanced.md#11/27: 1 mismatches found, 1 new work items
+2026-12-20T18:03:02.024Z [INFO] scout: docs/advanced.md#12/27: 0 mismatches found, 0 new work items
+2026-12-20T18:03:02.500Z [INFO] scout: docs/advanced.md#13/27: 0 mismatches found, 0 new work items
+2026-12-20T18:03:03.013Z [INFO] scout: docs/advanced.md#14/27: 0 mismatches found, 0 new work items
+2026-12-20T18:03:03.522Z [INFO] scout: docs/advanced.md#15/27: 0 mismatches found, 0 new work items
+2026-12-20T18:03:04.255Z [INFO] scout: docs/advanced.md#16/27: 1 mismatches found, 0 new work items
+2026-12-20T18:03:04.951Z [INFO] scout: docs/advanced.md#17/27: 0 mismatches found, 0 new work items
+2026-12-20T18:03:05.818Z [INFO] scout: docs/advanced.md#18/27: 1 mismatches found, 0 new work items
+2026-12-20T18:03:06.296Z [INFO] scout: docs/advanced.md#19/27: 0 mismatches found, 0 new work items
+2026-12-20T18:03:06.781Z [INFO] scout: docs/advanced.md#20/27: 0 mismatches found, 0 new work items
+2026-12-20T18:03:07.625Z [INFO] scout: docs/advanced.md#21/27: 1 mismatches found, 0 new work items
+2026-12-20T18:03:08.187Z [INFO] scout: docs/advanced.md#22/27: 0 mismatches found, 0 new work items
+2026-12-20T18:03:09.108Z [INFO] scout: docs/advanced.md#23/27: 1 mismatches found, 0 new work items
+2026-12-20T18:03:09.925Z [INFO] scout: docs/advanced.md#24/27: 1 mismatches found, 0 new work items
+2026-12-20T18:03:10.487Z [INFO] scout: docs/advanced.md#25/27: 0 mismatches found, 0 new work items
+2026-12-20T18:03:11.065Z [INFO] scout: docs/advanced.md#26/27: 0 mismatches found, 0 new work items
+2026-12-20T18:03:11.690Z [INFO] scout: docs/advanced.md#27/27: 0 mismatches found, 0 new work items
+2026-12-20T18:03:12.227Z [INFO] scout: docs/browser.md#1/1: 0 mismatches found, 0 new work items
+2026-12-20T18:03:12.841Z [INFO] scout: docs/examples.md#1/12: 0 mismatches found, 0 new work items
+2026-12-20T18:03:13.309Z [INFO] scout: docs/examples.md#2/12: 0 mismatches found, 0 new work items
+2026-12-20T18:03:13.766Z [INFO] scout: docs/examples.md#3/12: 0 mismatches found, 0 new work items
+2026-12-20T18:03:14.277Z [INFO] scout: docs/examples.md#4/12: 0 mismatches found, 0 new work items
+2026-12-20T18:03:14.788Z [INFO] scout: docs/examples.md#5/12: 0 mismatches found, 0 new work items
+2026-12-20T18:03:15.404Z [INFO] scout: docs/examples.md#6/12: 0 mismatches found, 0 new work items
+2026-12-20T18:03:16.576Z [INFO] scout: docs/examples.md#7/12: 1 mismatches found, 0 new work items
+2026-12-20T18:03:17.191Z [INFO] scout: docs/examples.md#8/12: 0 mismatches found, 0 new work items
+2026-12-20T18:03:17.704Z [INFO] scout: docs/examples.md#9/12: 0 mismatches found, 0 new work items
+2026-12-20T18:03:18.711Z [INFO] scout: docs/examples.md#10/12: 1 mismatches found, 0 new work items
+2026-12-20T18:03:19.191Z [INFO] scout: docs/examples.md#11/12: 0 mismatches found, 0 new work items
+2026-12-20T18:03:20.270Z [INFO] scout: docs/examples.md#12/12: 0 mismatches found, 0 new work items
+2026-12-20T18:03:21.129Z [INFO] scout: docs/release-policy.md#1/1: 0 mismatches found, 0 new work items
+2026-12-20T18:03:21.691Z [INFO] scout: docs/tricks.md#1/1: 0 mismatches found, 0 new work items
+2026-12-20T18:03:22.209Z [INFO] scout: docs/typescript.md#1/3: 0 mismatches found, 0 new work items
+2026-12-20T18:03:22.898Z [INFO] scout: docs/typescript.md#2/3: 1 mismatches found, 0 new work items
+2026-12-20T18:03:23.531Z [INFO] scout: docs/typescript.md#3/3: 0 mismatches found, 0 new work items
+2026-12-20T18:03:25.190Z [INFO] scout: code:lib/completion.ts#1/1: 3 mismatches found, 0 new work items
+2026-12-20T18:03:25.998Z [INFO] scout: code:lib/typings/common-types.ts#1/1: 1 mismatches found, 0 new work items
+2026-12-20T18:03:27.607Z [INFO] scout: code:lib/typings/yargs-parser-types.ts#1/1: 3 mismatches found, 0 new work items
+2026-12-20T18:03:29.097Z [INFO] scout: code:lib/usage.ts#1/1: 2 mismatches found, 0 new work items
+2026-12-20T18:03:30.559Z [INFO] scout: code:lib/validation.ts#1/1: 0 mismatches found, 0 new work items
+2026-12-20T18:03:31.524Z [INFO] scout: code:lib/yargs-factory.ts#1/1: 0 mismatches found, 0 new work items
+2026-12-20T18:03:33.693Z [INFO] fixer: cffd4b8785: running tirion on branch docs-drift/cffd4b8785
+2026-12-20T18:03:56.083Z [INFO] handoff: fixer -> gatekeeper: cffd4b8785 branch docs-drift/cffd4b8785
+2026-12-20T18:04:00.165Z [INFO] gatekeeper: cffd4b8785: opened PR #7
+2026-12-20T18:04:02.527Z [INFO] sonar-scan: cffd4b8785: scanning PR #7 (docs-drift/cffd4b8785 -> main)
+2026-12-20T18:04:36.906Z [INFO] sonar-scan: cffd4b8785: scanner finished, analysis task AaKUoH_CMD08LqPlvZUb
+2026-12-20T18:04:37.238Z [INFO] sonar: analysis task AaKUoH_CMD08LqPlvZUb is IN_PROGRESS, polling again in 20s
+2026-12-20T18:04:57.756Z [INFO] gatekeeper: cffd4b8785: PR #7 quality gate OK
+2026-12-20T18:05:00.258Z [INFO] gatekeeper: cffd4b8785: merged PR #7
+2026-12-20T18:05:00.259Z [INFO] handoff: gatekeeper -> reporter: cffd4b8785 merged as PR #7
+2026-12-20T18:05:03.347Z [INFO] fixer: 657910e45f: running tirion on branch docs-drift/657910e45f
+2026-12-20T18:05:25.646Z [WARN] resume: recovered from an unfinished previous run
+2026-12-20T18:05:25.654Z [INFO] cycle: cycle 1 starting, deadline 2026-12-20T18:26:32.746Z
+2026-12-20T18:05:27.662Z [INFO] scout: already complete this cycle, skipping
+2026-12-20T18:05:29.722Z [INFO] fixer: 657910e45f: running tirion on branch docs-drift/657910e45f
+2026-12-20T18:05:52.861Z [INFO] handoff: fixer -> gatekeeper: 657910e45f branch docs-drift/657910e45f
+2026-12-20T18:05:56.993Z [INFO] gatekeeper: 657910e45f: opened PR #8
+2026-12-20T18:05:58.999Z [INFO] sonar-scan: 657910e45f: scanning PR #8 (docs-drift/657910e45f -> main)
+2026-12-20T18:10:10.566Z [INFO] sonar-scan: 657910e45f: scanner finished, analysis task AaKUpZRuThlwnxbdT4qb
+2026-12-20T18:10:12.579Z [INFO] gatekeeper: 657910e45f: PR #8 quality gate OK
+2026-12-20T18:10:15.137Z [INFO] gatekeeper: 657910e45f: merged PR #8
+2026-12-20T18:10:15.137Z [INFO] handoff: gatekeeper -> reporter: 657910e45f merged as PR #8
+2026-12-20T18:10:17.672Z [INFO] fixer: fa658f0976: running tirion on branch docs-drift/fa658f0976
+2026-12-20T18:10:42.237Z [INFO] handoff: fixer -> gatekeeper: fa658f0976 branch docs-drift/fa658f0976
+2026-12-20T18:10:46.421Z [INFO] gatekeeper: fa658f0976: opened PR #9
+2026-12-20T18:10:48.665Z [INFO] sonar-scan: fa658f0976: scanning PR #9 (docs-drift/fa658f0976 -> main)
+2026-12-20T18:11:22.122Z [INFO] sonar-scan: fa658f0976: scanner finished, analysis task AaKUpq6GThlwnxbdT4sH
+2026-12-20T18:11:22.483Z [INFO] sonar: analysis task AaKUpq6GThlwnxbdT4sH is IN_PROGRESS, polling again in 20s
+2026-12-20T18:11:43.071Z [INFO] gatekeeper: fa658f0976: PR #9 quality gate OK
+2026-12-20T18:11:45.819Z [INFO] gatekeeper: fa658f0976: merged PR #9
+2026-12-20T18:11:45.820Z [INFO] handoff: gatekeeper -> reporter: fa658f0976 merged as PR #9
+2026-12-20T18:11:48.362Z [INFO] fixer: facb55e02f: running tirion on branch docs-drift/facb55e02f
+2026-12-20T18:12:08.890Z [INFO] handoff: fixer -> gatekeeper: facb55e02f branch docs-drift/facb55e02f
+2026-12-20T18:12:13.104Z [INFO] gatekeeper: facb55e02f: opened PR #10
+2026-12-20T18:12:15.197Z [INFO] sonar-scan: facb55e02f: scanning PR #10 (docs-drift/facb55e02f -> main)
+2026-12-20T18:12:46.061Z [INFO] sonar-scan: facb55e02f: scanner finished, analysis task AaKUp_aashJW-WC6wQSq
+2026-12-20T18:12:46.338Z [INFO] sonar: analysis task AaKUp_aashJW-WC6wQSq is IN_PROGRESS, polling again in 20s
+2026-12-20T18:13:07.157Z [INFO] gatekeeper: facb55e02f: PR #10 quality gate OK
+2026-12-20T18:13:10.084Z [INFO] gatekeeper: facb55e02f: merged PR #10
+2026-12-20T18:13:10.085Z [INFO] handoff: gatekeeper -> reporter: facb55e02f merged as PR #10
+2026-12-20T18:13:12.691Z [INFO] fixer: d2af5f7906: running tirion on branch docs-drift/d2af5f7906
+2026-12-20T18:13:32.239Z [INFO] handoff: fixer -> gatekeeper: d2af5f7906 branch docs-drift/d2af5f7906
+2026-12-20T18:13:36.251Z [INFO] gatekeeper: d2af5f7906: opened PR #11
+2026-12-20T18:13:38.475Z [INFO] sonar-scan: d2af5f7906: scanning PR #11 (docs-drift/d2af5f7906 -> main)
+2026-12-20T18:14:08.822Z [INFO] sonar-scan: d2af5f7906: scanner finished, analysis task AaKUqTnzsHh71aiL2SAD
+2026-12-20T18:14:09.431Z [INFO] sonar: analysis task AaKUqTnzsHh71aiL2SAD is IN_PROGRESS, polling again in 20s
+2026-12-20T18:14:30.012Z [INFO] gatekeeper: d2af5f7906: PR #11 quality gate OK
+2026-12-20T18:14:32.829Z [INFO] gatekeeper: d2af5f7906: merged PR #11
+2026-12-20T18:14:32.829Z [INFO] handoff: gatekeeper -> reporter: d2af5f7906 merged as PR #11
+2026-12-20T18:14:35.165Z [INFO] fixer: 7a22c4eb27: running tirion on branch docs-drift/7a22c4eb27
+2026-12-20T18:14:53.750Z [INFO] handoff: fixer -> gatekeeper: 7a22c4eb27 branch docs-drift/7a22c4eb27
+2026-12-20T18:14:57.796Z [INFO] gatekeeper: 7a22c4eb27: opened PR #12
+2026-12-20T18:14:59.964Z [INFO] sonar-scan: 7a22c4eb27: scanning PR #12 (docs-drift/7a22c4eb27 -> main)
+2026-12-20T18:15:29.849Z [INFO] sonar-scan: 7a22c4eb27: scanner finished, analysis task AaKUqnYQMD08LqPlvZ60
+2026-12-20T18:15:30.375Z [INFO] sonar: analysis task AaKUqnYQMD08LqPlvZ60 is IN_PROGRESS, polling again in 20s
+2026-12-20T18:15:50.940Z [INFO] gatekeeper: 7a22c4eb27: PR #12 quality gate OK
+2026-12-20T18:15:53.763Z [INFO] gatekeeper: 7a22c4eb27: merged PR #12
+2026-12-20T18:15:53.763Z [INFO] handoff: gatekeeper -> reporter: 7a22c4eb27 merged as PR #12
+2026-12-20T18:15:56.314Z [INFO] fixer: 0866b07207: running tirion on branch docs-drift/0866b07207
+2026-12-20T18:16:19.282Z [INFO] handoff: fixer -> gatekeeper: 0866b07207 branch docs-drift/0866b07207
+2026-12-20T18:16:23.133Z [INFO] gatekeeper: 0866b07207: opened PR #13
+2026-12-20T18:16:25.220Z [INFO] sonar-scan: 0866b07207: scanning PR #13 (docs-drift/0866b07207 -> main)
+2026-12-20T18:16:59.603Z [INFO] sonar-scan: 0866b07207: scanner finished, analysis task AaKUq9UAmAPKbdyxrnQg
+2026-12-20T18:17:00.007Z [INFO] sonar: analysis task AaKUq9UAmAPKbdyxrnQg is IN_PROGRESS, polling again in 20s
+2026-12-20T18:17:20.767Z [INFO] gatekeeper: 0866b07207: PR #13 quality gate OK
+2026-12-20T18:17:23.242Z [INFO] gatekeeper: 0866b07207: merged PR #13
+2026-12-20T18:17:23.242Z [INFO] handoff: gatekeeper -> reporter: 0866b07207 merged as PR #13
+2026-12-20T18:17:25.654Z [INFO] fixer: b74fb78047: running tirion on branch docs-drift/b74fb78047
+2026-12-20T18:17:43.032Z [INFO] handoff: fixer -> gatekeeper: b74fb78047 branch docs-drift/b74fb78047
+2026-12-20T18:17:47.387Z [INFO] gatekeeper: b74fb78047: opened PR #14
+2026-12-20T18:17:49.333Z [INFO] sonar-scan: b74fb78047: scanning PR #14 (docs-drift/b74fb78047 -> main)
+2026-12-20T18:18:20.554Z [INFO] sonar-scan: b74fb78047: scanner finished, analysis task AaKUrRF2ThlwnxbdT45R
+2026-12-20T18:18:20.888Z [INFO] sonar: analysis task AaKUrRF2ThlwnxbdT45R is IN_PROGRESS, polling again in 20s
+2026-12-20T18:18:41.457Z [INFO] gatekeeper: b74fb78047: PR #14 quality gate OK
+2026-12-20T18:18:44.216Z [INFO] gatekeeper: b74fb78047: merged PR #14
+2026-12-20T18:18:44.217Z [INFO] handoff: gatekeeper -> reporter: b74fb78047 merged as PR #14
+2026-12-20T18:18:46.661Z [INFO] fixer: bade3a81d9: running tirion on branch docs-drift/bade3a81d9
+2026-12-20T18:19:12.682Z [INFO] handoff: fixer -> gatekeeper: bade3a81d9 branch docs-drift/bade3a81d9
+2026-12-20T18:19:13.983Z [ERROR] item: bade3a81d9 attempt 1/3: tirion made no changes but the mismatch still exists
+2026-12-20T18:19:16.060Z [INFO] fixer: bade3a81d9: running tirion on branch docs-drift/bade3a81d9
+2026-12-20T18:19:42.363Z [INFO] handoff: fixer -> gatekeeper: bade3a81d9 branch docs-drift/bade3a81d9
+2026-12-20T18:19:43.216Z [ERROR] item: bade3a81d9 attempt 2/3: tirion made no changes but the mismatch still exists
+2026-12-20T18:19:45.811Z [INFO] fixer: bade3a81d9: running tirion on branch docs-drift/bade3a81d9
+2026-12-20T18:20:13.466Z [INFO] handoff: fixer -> gatekeeper: bade3a81d9 branch docs-drift/bade3a81d9
+2026-12-20T18:20:14.652Z [ERROR] item: bade3a81d9 attempt 3/3: tirion made no changes but the mismatch still exists
+2026-12-20T18:20:16.825Z [INFO] fixer: c0c21cb060: running tirion on branch docs-drift/c0c21cb060
+2026-12-20T18:20:38.483Z [INFO] handoff: fixer -> gatekeeper: c0c21cb060 branch docs-drift/c0c21cb060
+2026-12-20T18:20:39.500Z [ERROR] item: c0c21cb060 attempt 1/3: tirion made no changes but the mismatch still exists
+2026-12-20T18:20:41.573Z [INFO] fixer: c0c21cb060: running tirion on branch docs-drift/c0c21cb060
+2026-12-20T18:21:06.138Z [INFO] handoff: fixer -> gatekeeper: c0c21cb060 branch docs-drift/c0c21cb060
+2026-12-20T18:21:07.071Z [ERROR] item: c0c21cb060 attempt 2/3: tirion made no changes but the mismatch still exists
+2026-12-20T18:21:09.381Z [INFO] fixer: c0c21cb060: running tirion on branch docs-drift/c0c21cb060
+2026-12-20T18:21:31.676Z [INFO] handoff: fixer -> gatekeeper: c0c21cb060 branch docs-drift/c0c21cb060
+2026-12-20T18:21:35.792Z [INFO] gatekeeper: c0c21cb060: opened PR #15
+2026-12-20T18:21:38.048Z [INFO] sonar-scan: c0c21cb060: scanning PR #15 (docs-drift/c0c21cb060 -> main)
+2026-12-20T18:22:15.289Z [INFO] sonar-scan: c0c21cb060: scanner finished, analysis task AaKUsKSLmAPKbdyxrnfk
+2026-12-20T18:22:15.883Z [INFO] gatekeeper: c0c21cb060: PR #15 quality gate OK
+2026-12-20T18:22:19.054Z [INFO] gatekeeper: c0c21cb060: merged PR #15
+2026-12-20T18:22:19.054Z [INFO] handoff: gatekeeper -> reporter: c0c21cb060 merged as PR #15
+2026-12-20T18:22:19.072Z [INFO] handoff: scout -> reporter: cycle 1 finished
+2026-12-20T18:22:19.076Z [INFO] reporter: wrote D:\NightShift\night-shift-docs-drift\runs\report-2026-12-20.md
