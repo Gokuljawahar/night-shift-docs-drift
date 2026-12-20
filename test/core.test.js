@@ -112,3 +112,38 @@ test("a process killed mid-run replays the finished step instead of redoing it",
   assert.match(second.output(), /ALL_DONE/);
   assert.equal(readFileSync(join(work, "marker.txt"), "utf8"), "a\nb\n");
 });
+
+async function killDuringGate(extraEnv) {
+  const work = mkdtempSync(join(tmpdir(), "ns-gate-"));
+  const worker = new URL("./fixtures/gate-worker.mjs", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1");
+  const launch = (env) => {
+    const child = spawn(process.execPath, [worker], { env: { ...process.env, WORK: work, ...env }, stdio: ["ignore", "pipe", "inherit"] });
+    let out = "";
+    child.stdout.on("data", (d) => { out += d; });
+    return { child, exited: new Promise((r) => child.on("exit", r)), output: () => out };
+  };
+  const first = launch({ MODE: "hang" });
+  await new Promise((resolve, reject) => {
+    const t = setTimeout(() => reject(new Error("gate step never started")), 30_000);
+    first.child.stdout.on("data", () => { if (first.output().includes("GATE_STARTED")) { clearTimeout(t); resolve(); } });
+  });
+  first.child.kill("SIGKILL");
+  await first.exited;
+  const second = launch({ MODE: "finish", ...extraEnv });
+  await second.exited;
+  return { work, out: second.output() };
+}
+
+test("kill during the gate step: restart takes over the claim and never re-runs the fixer", async () => {
+  const { work, out } = await killDuringGate({ TAKEOVER: "1" });
+  assert.match(out, /item-fix: replayed from journal/);
+  assert.match(out, /ALL_DONE/);
+  assert.equal(readFileSync(join(work, "tirion-runs.txt"), "utf8"), "tirion\n");
+  assert.equal(readFileSync(join(work, "gate-runs.txt"), "utf8"), "gate\n");
+});
+
+test("a claim conflict is flagged as such and does not run the fixer again", async () => {
+  const { work, out } = await killDuringGate({ TAKEOVER: "0" });
+  assert.match(out, /claimConflict=true/);
+  assert.equal(readFileSync(join(work, "tirion-runs.txt"), "utf8"), "tirion\n");
+});

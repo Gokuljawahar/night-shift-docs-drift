@@ -1,6 +1,6 @@
 import { execFile } from "node:child_process";
-import { existsSync, mkdirSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, mkdirSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { agent, runAgent } from "@future-agi/omega-sdk";
 import { httpJson, withRetry } from "./retry.js";
 
@@ -40,6 +40,54 @@ export function sonarClient(cfg, log) {
   const get = (path, allow) =>
     withRetry(() => httpJson(`${cfg.sonarHost}${path}`, { headers }, { allow }), { label: `sonar GET ${path.split("?")[0]}`, log }).then((r) => r);
   return {
+    /**
+     * Run the scanner (`npx @sonar/scan`) on the PR branch checked out in `dir`. SONAR_TOKEN goes in the
+     * child's environment only, never on the command line or in the log. Returns the Compute Engine task id.
+     */
+    async scan({ dir, prNumber, branch, base }) {
+      const workingDir = join(cfg.workDir, "scannerwork"); // outside the clone so it is never committed
+      const props = {
+        "sonar.organization": cfg.sonarOrg,
+        "sonar.projectKey": cfg.targetSonarProject,
+        "sonar.host.url": cfg.sonarHost,
+        "sonar.pullrequest.key": String(prNumber),
+        "sonar.pullrequest.branch": branch,
+        "sonar.pullrequest.base": base,
+        "sonar.sources": ".",
+        "sonar.exclusions": "node_modules/**,.git/**",
+        "sonar.working.directory": workingDir
+      };
+      const args = ["@sonar/scan", ...Object.entries(props).map(([k, v]) => `-D${k}=${v}`)];
+      // Prefer npm's bundled npx-cli.js (works on Windows without a shell); fall back to PATH.
+      const npxCli = join(dirname(process.execPath), "node_modules", "npm", "bin", "npx-cli.js");
+      const [cmd, cmdArgs] = existsSync(npxCli) ? [process.execPath, [npxCli, "--yes", ...args]] : ["npx", ["--yes", ...args]];
+      mkdirSync(workingDir, { recursive: true });
+      await withRetry(
+        () => run(cmd, cmdArgs, { cwd: dir, env: { ...process.env, SONAR_TOKEN: cfg.sonarToken }, timeout: cfg.sonarTimeoutMs }).catch((e) => { throw Object.assign(e, { retryable: true }); }),
+        { label: "sonar scanner", log, retries: 2, baseMs: 5000 }
+      );
+      const report = join(workingDir, "report-task.txt");
+      if (!existsSync(report)) return {};
+      const ceTaskId = /^ceTaskId=(.+)$/m.exec(readFileSync(report, "utf8"))?.[1]?.trim();
+      return { ceTaskId };
+    },
+
+    /** Wait for the scanner's analysis task, so the gate we read belongs to this commit, not an earlier one. */
+    async waitForTask(ceTaskId) {
+      const deadline = Date.now() + cfg.sonarTimeoutMs;
+      while (Date.now() < deadline) {
+        const r = await get(`/api/ce/task?id=${encodeURIComponent(ceTaskId)}`);
+        const status = r.body?.task?.status;
+        if (status === "SUCCESS") return;
+        if (status === "FAILED" || status === "CANCELED") {
+          throw Object.assign(new Error(`SonarQube analysis task ${ceTaskId} ${status}`), { retryable: false });
+        }
+        log.info("sonar", `analysis task ${ceTaskId} is ${status ?? "unknown"}, polling again in ${cfg.sonarPollMs / 1000}s`);
+        await sleep(cfg.sonarPollMs);
+      }
+      throw Object.assign(new Error(`SonarQube analysis task ${ceTaskId} did not finish in time`), { retryable: false });
+    },
+
     /** Wait until analysis of the PR exists, then return {status, conditions}. */
     async qualityGate(prNumber) {
       const deadline = Date.now() + cfg.sonarTimeoutMs;

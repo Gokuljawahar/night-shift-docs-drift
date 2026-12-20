@@ -18,7 +18,15 @@ async function main() {
   const log = createLogger(cfg.runsDir, cfg.secrets);
   const state = new State(cfg.stateDir, log);
   mkdirSync(cfg.stateDir, { recursive: true });
-  const step = createStepRunner({ journalFile: join(cfg.stateDir, "journal.jsonl"), taskId: TASK_ID, log });
+  // The previous run did not finish: its journal claims belong to a dead driver, so take them over and resume.
+  const previousUnfinished = Boolean(state.data.running);
+  const step = createStepRunner({
+    journalFile: join(cfg.stateDir, "journal.jsonl"),
+    taskId: TASK_ID,
+    log,
+    takeOver: previousUnfinished,
+    claimLeaseMs: cfg.tirionTimeoutMs + cfg.sonarTimeoutMs + 3_600_000
+  });
 
   // A resumed run keeps its original deadline.
   const resumed = state.data.running && state.data.deadline;
@@ -104,7 +112,7 @@ async function main() {
         state.update(item.id, { status: "fixed", branch }, "branch pushed");
         const res = await step(`${tag}-gate`, "gate", async () => {
           state.update(item.id, { status: "gating" }, "opening PR / waiting for SonarQube");
-          return await gatekeeper({ log, gh, sonar, item, branch, base, pass });
+          return await gatekeeper({ log, gh, sonar, git, item, branch, base, pass });
         });
         if (res.merged) {
           state.update(item.id, { status: "merged", pr: res.pr }, "merged");
@@ -119,6 +127,8 @@ async function main() {
         state.update(item.id, { gatePass: pass + 1, failureNote: note, pr: res.pr, status: "retrying" }, `gate failed, retrying once: ${note}`);
         item.gatePass = pass + 1;
       } catch (err) {
+        // A journal claim conflict is not an item failure: never count it or re-run the fixer.
+        if (err.claimConflict) throw err;
         item.attempts += 1;
         state.update(item.id, { attempts: item.attempts, reason: err.message }, `error: ${err.message}`);
         log.error("item", `${item.id} attempt ${item.attempts}/${cfg.maxItemAttempts}: ${err.message}`);

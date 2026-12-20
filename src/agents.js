@@ -153,7 +153,7 @@ export async function fixer({ cfg, log, git, item, base, failureNote }) {
 }
 
 /** Agent 3: Gatekeeper. Opens the PR, waits for SonarQube, merges only on a passing gate. */
-export async function gatekeeper({ log, gh, sonar, item, branch, base, pass = 1 }) {
+export async function gatekeeper({ log, gh, sonar, git, item, branch, base, pass = 1 }) {
   let pr = await gh.findPr(branch);
   if (!pr) {
     pr = await gh.openPr(branch, base, `docs: ${item.title}`, `Automated docs drift fix (${item.kind}).\n\n${item.description}\n\nEvidence: ${item.evidence}`);
@@ -162,6 +162,12 @@ export async function gatekeeper({ log, gh, sonar, item, branch, base, pass = 1 
     log.info("gatekeeper", `${item.id}: reusing PR #${pr.number}`);
   }
   if (pr.merged_at) return { pr: pr.number, merged: true };
+  // Automatic analysis skips docs-only PRs, so run the scanner on the PR branch ourselves (own log step).
+  await git.checkoutBranch(branch, base);
+  log.info("sonar-scan", `${item.id}: scanning PR #${pr.number} (${branch} -> ${base})`);
+  const scan = await sonar.scan({ dir: git.dir, prNumber: pr.number, branch, base });
+  log.info("sonar-scan", `${item.id}: scanner finished${scan.ceTaskId ? `, analysis task ${scan.ceTaskId}` : ""}`);
+  if (scan.ceTaskId) await sonar.waitForTask(scan.ceTaskId);
   const gate = await sonar.qualityGate(pr.number);
   log.info("gatekeeper", `${item.id}: PR #${pr.number} quality gate ${gate.status}`);
   if (gate.status === "OK") {
