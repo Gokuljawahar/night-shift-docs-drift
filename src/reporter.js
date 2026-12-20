@@ -9,16 +9,18 @@ export function reporter({ cfg, log, state }) {
   const fixed = by("merged");
   const failed = by("failed");
   const human = items.filter((i) => i.status === "flagged" || i.status === "failed");
-  const waiting = items.filter((i) => !["merged", "flagged", "failed"].includes(i.status));
+  const already = by("already-fixed");
+  const waiting = items.filter((i) => !["merged", "flagged", "failed", "already-fixed"].includes(i.status));
   const link = (i) => (i.pr ? ` ([PR #${i.pr}](https://github.com/${cfg.targetRepo}/pull/${i.pr}))` : "");
   const section = (title, list, fmt) => `## ${title}\n\n${list.length ? list.map(fmt).join("\n") : "_None._"}\n`;
 
   const md = [
     `# Docs drift report ${today()}`,
     "",
-    `Target: \`${cfg.targetRepo}\` · work items: ${items.length} · merged: ${fixed.length} · failed: ${failed.length} · flagged: ${by("flagged").length} · unfinished: ${waiting.length}`,
+    `Target: \`${cfg.targetRepo}\` · work items: ${items.length} · merged: ${fixed.length} · failed: ${failed.length} · flagged: ${by("flagged").length} · already fixed: ${already.length} · unfinished: ${waiting.length}`,
     "",
     section("Fixed", fixed, (i) => `- **${i.title}** (\`${i.file}\`)${link(i)}`),
+    section("Already fixed (no change needed)", already, (i) => `- **${i.title}** (\`${i.file}\`)`),
     section("Failed", failed, (i) => `- **${i.title}** (\`${i.file}\`): ${i.reason || "repeated errors"} after ${i.attempts} attempts`),
     section("Needs a human", human, (i) => `- **${i.title}** (\`${i.file}\`)${link(i)}: ${i.reason || "see log"}`),
     section("Unfinished", waiting, (i) => `- **${i.title}**: status \`${i.status}\``),

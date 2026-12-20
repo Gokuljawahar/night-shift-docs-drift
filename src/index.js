@@ -1,6 +1,6 @@
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
-import { fixer, gatekeeper, handoff, scout } from "./agents.js";
+import { fixer, gatekeeper, handoff, scout, stillMismatched } from "./agents.js";
 import { githubClient, gitClient, sonarClient } from "./clients.js";
 import { loadConfig, parseHours } from "./config.js";
 import { createStepRunner } from "./durable.js";
@@ -10,7 +10,7 @@ import { State } from "./state.js";
 
 const TASK_ID = "docs-drift";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const FINISHED = ["merged", "flagged", "failed"];
+const FINISHED = ["merged", "flagged", "failed", "already-fixed"];
 
 async function main() {
   const cfg = loadConfig();
@@ -105,10 +105,20 @@ async function main() {
       const pass = item.gatePass ?? 1;
       const tag = `${item.id}-p${pass}-a${item.attempts}`;
       try {
-        const { branch } = await step(`${tag}-fix`, "fix", async () => {
+        const { branch, noChanges } = await step(`${tag}-fix`, "fix", async () => {
           state.update(item.id, { status: "fixing" }, `fix pass ${pass}`);
-          return { branch: await fixer({ cfg, log, git, item, base, failureNote: note }) };
+          return await fixer({ cfg, log, git, item, base, failureNote: note });
         });
+        if (noChanges) {
+          // Tirion changed nothing: ask Scout once whether the drift still exists on the latest base.
+          const exists = await step(`${tag}-recheck`, "recheck", async () => ({ exists: await stillMismatched({ cfg, log, repoDir: git.dir, item }) }));
+          if (!exists.exists) {
+            state.update(item.id, { status: "already-fixed", reason: "mismatch no longer exists on the latest base branch" }, "already fixed");
+            log.info("scout", `${item.id}: already fixed on ${base}, moving on`);
+            return;
+          }
+          throw new Error("tirion made no changes but the mismatch still exists");
+        }
         state.update(item.id, { status: "fixed", branch }, "branch pushed");
         const res = await step(`${tag}-gate`, "gate", async () => {
           state.update(item.id, { status: "gating" }, "opening PR / waiting for SonarQube");

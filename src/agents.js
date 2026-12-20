@@ -82,7 +82,39 @@ Report only concrete, verifiable mismatches: a documented function/option/behavi
 signature, default or type in code; an exported function or option missing from the docs; or a doc comment that contradicts the code.
 Do not report style issues or guesses. Reply with ONLY a JSON array (no prose, no fences). Each element:
 {"kind":"function|option|cli-behaviour|doc-comment","file":"path of the file to edit","title":"short title","description":"what the docs say vs what code does","evidence":"quote with file:line from the digest"}
-Return [] when nothing is wrong. At most 8 items.`;
+Return [] when nothing is wrong. At most 15 items.`;
+
+const CODE_COMMENT_PROMPT = `You are Scout, a documentation drift detector for the yargs CLI library.
+You get ONE source file. Compare its JSDoc/TSDoc comments with the code they describe: wrong parameter names or types,
+wrong return values, wrong defaults, described behaviour the code does not have. Report only concrete, verifiable mismatches.
+Reply with ONLY a JSON array (no prose, no fences). Each element:
+{"kind":"doc-comment","file":"path of the source file to edit","title":"short title","description":"what the comment says vs what code does","evidence":"quote with line numbers"}
+Return [] when nothing is wrong. At most 15 items.`;
+
+/** Split markdown into chunks at headings, each at most maxChars (long sections are cut at line breaks). */
+export function splitSections(text, maxChars = 12_000) {
+  const sections = [];
+  let cur = [];
+  const flush = () => { if (cur.length) sections.push(cur.join("\n")); cur = []; };
+  let inFence = false;
+  for (const line of String(text).split(/\r?\n/)) {
+    if (/^\s*(```|~~~)/.test(line)) inFence = !inFence;
+    if (!inFence && /^#{1,6}\s/.test(line)) flush();
+    cur.push(line);
+  }
+  flush();
+  const out = [];
+  for (const s of sections) {
+    if (s.length <= maxChars) { out.push(s); continue; }
+    let piece = "";
+    for (const line of s.split("\n")) {
+      if (piece.length + line.length + 1 > maxChars && piece) { out.push(piece); piece = ""; }
+      piece += line + "\n";
+    }
+    if (piece) out.push(piece);
+  }
+  return out;
+}
 
 export function parseItems(text) {
   const s = String(text);
@@ -113,9 +145,30 @@ export async function scout({ cfg, log, repoDir, addItem, markDocDone, isDocDone
       log.info("scout", `${rel}: already scanned, skipping`);
       continue;
     }
-    const doc = read(file).slice(0, 40_000);
-    const answer = await askModel(cfg, log, "Scout", SCOUT_PROMPT + "\n" + ROLE_INSTRUCTIONS.scout, `SOURCE DIGEST:\n${digest}\n\nDOC FILE ${rel}:\n${doc}`);
-    const items = parseItems(answer);
+    const sections = splitSections(read(file));
+    for (let n = 0; n < sections.length; n++) {
+      const key = `${rel}#${n + 1}/${sections.length}`;
+      if (isDocDone(key)) continue;
+      const answer = await askModel(cfg, log, "Scout", SCOUT_PROMPT + "\n" + ROLE_INSTRUCTIONS.scout, `SOURCE DIGEST:\n${digest}\n\nDOC FILE ${rel}, section ${n + 1} of ${sections.length}:\n${sections[n]}`);
+      record(key, parseItems(answer));
+    }
+    markDocDone(rel);
+  }
+
+  // JSDoc/TSDoc comments in lib/ against the code they describe.
+  for (const file of walk(join(repoDir, "lib"), [".js", ".mjs", ".cjs", ".ts"])) {
+    const rel = relative(repoDir, file).replaceAll("\\", "/");
+    const chunks = splitSections(read(file).split(/\r?\n/).map((l, i) => `${i + 1}: ${l}`).join("\n"), 20_000)
+      .filter((c) => /\/\*\*/.test(c));
+    for (let n = 0; n < chunks.length; n++) {
+      const key = `code:${rel}#${n + 1}/${chunks.length}`;
+      if (isDocDone(key)) continue;
+      const answer = await askModel(cfg, log, "Scout", CODE_COMMENT_PROMPT + "\n" + ROLE_INSTRUCTIONS.scout, `SOURCE FILE ${rel}, part ${n + 1} of ${chunks.length}:\n${chunks[n]}`);
+      record(key, parseItems(answer));
+    }
+  }
+
+  function record(key, items) {
     let added = 0;
     for (const it of items) {
       if (addItem(it)) {
@@ -123,9 +176,19 @@ export async function scout({ cfg, log, repoDir, addItem, markDocDone, isDocDone
         handoff(log, "scout", "fixer", `${it.id} ${it.title}`);
       }
     }
-    log.info("scout", `${rel}: ${items.length} mismatches found, ${added} new work items`);
-    markDocDone(rel);
+    log.info("scout", `${key}: ${items.length} mismatches found, ${added} new work items`);
+    markDocDone(key);
   }
+}
+
+/** Scout re-check: does the mismatch still exist on the checked-out latest base branch? */
+export async function stillMismatched({ cfg, log, repoDir, item }) {
+  const target = join(repoDir, item.file);
+  const body = existsSync(target) ? read(target).slice(0, 40_000) : "(file not found)";
+  const answer = await askModel(cfg, log, "Scout", ROLE_INSTRUCTIONS.scout,
+    `Does this documentation drift still exist in the current files?\nTitle: ${item.title}\nProblem: ${item.description}\nEvidence: ${item.evidence}\n\nCODE DIGEST:\n${codeDigest(repoDir)}\n\nFILE ${item.file}:\n${body}\n\nReply with ONLY JSON: {"exists": true|false}`);
+  const m = /"exists"\s*:\s*(true|false)/i.exec(answer);
+  return m ? m[1].toLowerCase() === "true" : true; // unsure: keep the item alive
 }
 
 /** Agent 2: Fixer. Hands one item to `tirion --prompt` in the clone, on the item's branch. */
@@ -146,10 +209,10 @@ export async function fixer({ cfg, log, git, item, base, failureNote }) {
   if (await git.hasChanges()) {
     await git.commitAll(`docs: ${item.title}`);
   } else if (!(await git.aheadOfBase(base))) {
-    throw Object.assign(new Error("tirion made no changes"), { retryable: false });
+    return { branch, noChanges: true };
   }
   await git.push(branch);
-  return branch;
+  return { branch };
 }
 
 /** Agent 3: Gatekeeper. Opens the PR, waits for SonarQube, merges only on a passing gate. */

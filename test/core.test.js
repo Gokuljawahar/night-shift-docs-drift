@@ -4,7 +4,7 @@ import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { parseItems, walk } from "../src/agents.js";
+import { parseItems, splitSections, walk } from "../src/agents.js";
 import { loadConfig, redact, trimTrailingSlashes } from "../src/config.js";
 import { parseRetryAfter, withRetry } from "../src/retry.js";
 import { State } from "../src/state.js";
@@ -68,6 +68,18 @@ test("trimTrailingSlashes strips only trailing slashes", () => {
   assert.equal(trimTrailingSlashes("https://x.io///"), "https://x.io");
   assert.equal(trimTrailingSlashes("https://x.io"), "https://x.io");
   assert.equal(trimTrailingSlashes("///"), "");
+});
+
+test("splitSections splits at headings, keeps fenced # lines, and caps size", () => {
+  const md = "# A\ntext\n```\n# not a heading\n```\n## B\nmore\n";
+  const parts = splitSections(md);
+  assert.equal(parts.length, 2);
+  assert.ok(parts[0].includes("# not a heading"));
+  const big = "# H\n" + "line\n".repeat(5000);
+  const capped = splitSections(big, 1000);
+  assert.ok(capped.length > 1);
+  assert.ok(capped.every((p) => p.length <= 1010));
+  assert.equal(capped.join("").replace(/\s/g, ""), big.replace(/\s/g, ""));
 });
 
 test("walk skips only exact directory names", () => {

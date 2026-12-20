@@ -1,0 +1,171 @@
+2026-12-20T17:23:56.341Z [INFO] cycle: cycle 1 starting, deadline 2026-12-20T17:41:56.336Z
+2026-12-20T17:24:04.720Z [INFO] handoff: scout -> fixer: 9db2f244c7 Missing demandCommand documentation
+2026-12-20T17:24:04.725Z [INFO] handoff: scout -> fixer: 43fd806236 Incorrect signature for .check()
+2026-12-20T17:24:04.731Z [INFO] handoff: scout -> fixer: 119495cd6d Missing 'nargs' and 'normalize' in .option() list
+2026-12-20T17:24:04.734Z [INFO] handoff: scout -> fixer: c0d4220583 Deprecated .defaults() alias
+2026-12-20T17:24:04.740Z [INFO] handoff: scout -> fixer: 0acdbe26e3 Missing .pkgConf() documentation
+2026-12-20T17:24:04.741Z [INFO] scout: docs/api.md: 5 mismatches found, 5 new work items
+2026-12-20T17:24:07.542Z [INFO] handoff: scout -> fixer: c05b49780f TypeScript types included
+2026-12-20T17:24:07.543Z [INFO] scout: README.md: 1 mismatches found, 1 new work items
+2026-12-20T17:24:11.016Z [INFO] handoff: scout -> fixer: 34038e1a31 pkgConf() method missing
+2026-12-20T17:24:11.021Z [INFO] handoff: scout -> fixer: 29be39ad17 Incorrect reference to pkgConf() API documentation
+2026-12-20T17:24:11.022Z [INFO] scout: docs/advanced.md: 2 mismatches found, 2 new work items
+2026-12-20T17:24:13.921Z [INFO] scout: docs/browser.md: 0 mismatches found, 0 new work items
+2026-12-20T17:24:16.536Z [INFO] scout: docs/examples.md: 0 mismatches found, 0 new work items
+2026-12-20T17:24:19.250Z [INFO] scout: docs/release-policy.md: 0 mismatches found, 0 new work items
+2026-12-20T17:24:21.809Z [INFO] scout: docs/tricks.md: 0 mismatches found, 0 new work items
+2026-12-20T17:24:24.514Z [INFO] scout: docs/typescript.md: 0 mismatches found, 0 new work items
+2026-12-20T17:24:26.911Z [INFO] fixer: 9db2f244c7: running tirion on branch docs-drift/9db2f244c7
+2026-12-20T17:24:53.150Z [INFO] handoff: fixer -> gatekeeper: 9db2f244c7 branch docs-drift/9db2f244c7
+2026-12-20T17:24:57.238Z [INFO] gatekeeper: 9db2f244c7: opened PR #1
+2026-12-20T17:24:57.698Z [INFO] sonar: PR #1: analysis not ready yet, polling again in 20s
+2026-12-20T17:25:18.259Z [INFO] sonar: PR #1: analysis not ready yet, polling again in 20s
+2026-12-20T17:25:39.578Z [INFO] sonar: PR #1: analysis not ready yet, polling again in 20s
+2026-12-20T17:26:01.953Z [WARN] resume: recovered from an unfinished previous run
+2026-12-20T17:26:01.958Z [INFO] cycle: cycle 1 starting, deadline 2026-12-20T17:41:56.336Z
+2026-12-20T17:26:04.549Z [INFO] scout: already complete this cycle, skipping
+2026-12-20T17:26:04.554Z [INFO] resume: 9db2f244c7-p1-a0-fix: replayed from journal, not redone
+2026-12-20T17:26:04.557Z [ERROR] item: 9db2f244c7 attempt 1/3: Step gate is claimed by another driver until 2026-12-20T17:34:55.329Z; it was not executed. Retry after the claim lease ends, or reconcile the started record.
+2026-12-20T17:26:06.592Z [INFO] fixer: 9db2f244c7: running tirion on branch docs-drift/9db2f244c7
+2026-12-20T17:26:27.919Z [INFO] handoff: fixer -> gatekeeper: 9db2f244c7 branch docs-drift/9db2f244c7
+2026-12-20T17:26:30.751Z [INFO] gatekeeper: 9db2f244c7: reusing PR #1
+2026-12-20T17:26:31.240Z [INFO] sonar: PR #1: analysis not ready yet, polling again in 20s
+2026-12-20T17:26:51.627Z [INFO] sonar: PR #1: analysis not ready yet, polling again in 20s
+2026-12-20T17:27:11.997Z [INFO] sonar: PR #1: analysis not ready yet, polling again in 20s
+2026-12-20T17:27:32.321Z [INFO] sonar: PR #1: analysis not ready yet, polling again in 20s
+2026-12-20T17:27:52.635Z [INFO] sonar: PR #1: analysis not ready yet, polling again in 20s
+2026-12-20T17:28:12.926Z [INFO] sonar: PR #1: analysis not ready yet, polling again in 20s
+2026-12-20T17:28:33.304Z [INFO] sonar: PR #1: analysis not ready yet, polling again in 20s
+2026-12-20T17:28:53.691Z [INFO] sonar: PR #1: analysis not ready yet, polling again in 20s
+2026-12-20T17:29:14.008Z [INFO] sonar: PR #1: analysis not ready yet, polling again in 20s
+2026-12-20T17:29:34.344Z [INFO] sonar: PR #1: analysis not ready yet, polling again in 20s
+2026-12-20T17:29:54.643Z [INFO] sonar: PR #1: analysis not ready yet, polling again in 20s
+2026-12-20T17:30:14.927Z [INFO] sonar: PR #1: analysis not ready yet, polling again in 20s
+2026-12-20T17:30:35.261Z [INFO] sonar: PR #1: analysis not ready yet, polling again in 20s
+2026-12-20T17:30:55.640Z [INFO] sonar: PR #1: analysis not ready yet, polling again in 20s
+2026-12-20T17:31:16.223Z [INFO] sonar: PR #1: analysis not ready yet, polling again in 20s
+2026-12-20T17:31:36.540Z [INFO] sonar: PR #1: analysis not ready yet, polling again in 20s
+2026-12-20T17:31:56.973Z [INFO] sonar: PR #1: analysis not ready yet, polling again in 20s
+2026-12-20T17:32:17.308Z [INFO] sonar: PR #1: analysis not ready yet, polling again in 20s
+2026-12-20T17:32:37.633Z [INFO] sonar: PR #1: analysis not ready yet, polling again in 20s
+2026-12-20T17:32:58.006Z [INFO] sonar: PR #1: analysis not ready yet, polling again in 20s
+2026-12-20T17:33:18.633Z [INFO] sonar: PR #1: analysis not ready yet, polling again in 20s
+2026-12-20T17:33:39.275Z [INFO] sonar: PR #1: analysis not ready yet, polling again in 20s
+2026-12-20T17:34:00.052Z [INFO] sonar: PR #1: analysis not ready yet, polling again in 20s
+2026-12-20T17:34:20.996Z [INFO] sonar: PR #1: analysis not ready yet, polling again in 20s
+2026-12-20T17:34:41.373Z [INFO] sonar: PR #1: analysis not ready yet, polling again in 20s
+2026-12-20T17:35:01.749Z [INFO] sonar: PR #1: analysis not ready yet, polling again in 20s
+2026-12-20T17:35:22.066Z [INFO] sonar: PR #1: analysis not ready yet, polling again in 20s
+2026-12-20T17:35:42.973Z [INFO] sonar: PR #1: analysis not ready yet, polling again in 20s
+2026-12-20T17:36:04.066Z [INFO] sonar: PR #1: analysis not ready yet, polling again in 20s
+2026-12-20T17:36:24.446Z [INFO] sonar: PR #1: analysis not ready yet, polling again in 20s
+2026-12-20T17:36:44.763Z [INFO] sonar: PR #1: analysis not ready yet, polling again in 20s
+2026-12-20T17:37:05.048Z [INFO] sonar: PR #1: analysis not ready yet, polling again in 20s
+2026-12-20T17:37:25.475Z [INFO] sonar: PR #1: analysis not ready yet, polling again in 20s
+2026-12-20T17:37:46.262Z [INFO] sonar: PR #1: analysis not ready yet, polling again in 20s
+2026-12-20T17:38:06.641Z [INFO] sonar: PR #1: analysis not ready yet, polling again in 20s
+2026-12-20T17:38:27.267Z [INFO] sonar: PR #1: analysis not ready yet, polling again in 20s
+2026-12-20T17:38:47.587Z [INFO] sonar: PR #1: analysis not ready yet, polling again in 20s
+2026-12-20T17:39:08.158Z [INFO] sonar: PR #1: analysis not ready yet, polling again in 20s
+2026-12-20T17:39:28.701Z [INFO] sonar: PR #1: analysis not ready yet, polling again in 20s
+2026-12-20T17:39:49.041Z [INFO] sonar: PR #1: analysis not ready yet, polling again in 20s
+2026-12-20T17:40:09.604Z [INFO] sonar: PR #1: analysis not ready yet, polling again in 20s
+2026-12-20T17:40:30.104Z [INFO] sonar: PR #1: analysis not ready yet, polling again in 20s
+2026-12-20T17:40:50.422Z [INFO] sonar: PR #1: analysis not ready yet, polling again in 20s
+2026-12-20T17:41:10.755Z [INFO] sonar: PR #1: analysis not ready yet, polling again in 20s
+2026-12-20T17:41:30.817Z [ERROR] item: 9db2f244c7 attempt 2/3: SonarQube analysis for PR #1 not available after 15 min
+2026-12-20T17:41:33.424Z [INFO] fixer: 9db2f244c7: running tirion on branch docs-drift/9db2f244c7
+2026-12-20T17:41:54.701Z [INFO] handoff: fixer -> gatekeeper: 9db2f244c7 branch docs-drift/9db2f244c7
+2026-12-20T17:41:56.202Z [INFO] gatekeeper: 9db2f244c7: reusing PR #1
+2026-12-20T17:41:56.632Z [INFO] sonar: PR #1: analysis not ready yet, polling again in 20s
+2026-12-20T17:42:16.890Z [INFO] sonar: PR #1: analysis not ready yet, polling again in 20s
+2026-12-20T17:42:37.322Z [INFO] sonar: PR #1: analysis not ready yet, polling again in 20s
+2026-12-20T17:42:57.885Z [INFO] sonar: PR #1: analysis not ready yet, polling again in 20s
+2026-12-20T17:43:18.242Z [INFO] sonar: PR #1: analysis not ready yet, polling again in 20s
+2026-12-20T17:43:38.621Z [INFO] sonar: PR #1: analysis not ready yet, polling again in 20s
+2026-12-20T17:43:58.903Z [INFO] sonar: PR #1: analysis not ready yet, polling again in 20s
+2026-12-20T17:44:19.308Z [INFO] sonar: PR #1: analysis not ready yet, polling again in 20s
+2026-12-20T17:44:39.651Z [INFO] sonar: PR #1: analysis not ready yet, polling again in 20s
+2026-12-20T17:45:00.243Z [INFO] sonar: PR #1: analysis not ready yet, polling again in 20s
+2026-12-20T17:45:13.796Z [WARN] resume: recovered from an unfinished previous run
+2026-12-20T17:45:13.801Z [INFO] cycle: cycle 1 starting, deadline 2026-12-20T17:41:56.336Z
+2026-12-20T17:45:15.837Z [INFO] scout: already complete this cycle, skipping
+2026-12-20T17:45:15.841Z [INFO] resume: 9db2f244c7-p1-a2-fix: replayed from journal, not redone
+2026-12-20T17:45:16.343Z [INFO] gatekeeper: 9db2f244c7: reusing PR #1
+2026-12-20T17:45:18.336Z [INFO] sonar-scan: 9db2f244c7: scanning PR #1 (docs-drift/9db2f244c7 -> main)
+2026-12-20T17:46:13.069Z [INFO] sonar-scan: 9db2f244c7: scanner finished, analysis task AaKUj6d8ThlwnxbdT3tv
+2026-12-20T17:46:13.428Z [INFO] sonar: analysis task AaKUj6d8ThlwnxbdT3tv is IN_PROGRESS, polling again in 20s
+2026-12-20T17:46:34.123Z [INFO] gatekeeper: 9db2f244c7: PR #1 quality gate OK
+2026-12-20T17:46:36.785Z [INFO] gatekeeper: 9db2f244c7: merged PR #1
+2026-12-20T17:46:36.786Z [INFO] handoff: gatekeeper -> reporter: 9db2f244c7 merged as PR #1
+2026-12-20T17:46:39.819Z [INFO] fixer: 43fd806236: running tirion on branch docs-drift/43fd806236
+2026-12-20T17:47:01.327Z [INFO] handoff: fixer -> gatekeeper: 43fd806236 branch docs-drift/43fd806236
+2026-12-20T17:47:05.153Z [INFO] gatekeeper: 43fd806236: opened PR #2
+2026-12-20T17:47:07.113Z [INFO] sonar-scan: 43fd806236: scanning PR #2 (docs-drift/43fd806236 -> main)
+2026-12-20T17:47:22.102Z [WARN] resume: recovered from an unfinished previous run
+2026-12-20T17:47:22.108Z [INFO] cycle: cycle 1 starting, deadline 2026-12-20T17:41:56.336Z
+2026-12-20T17:47:23.860Z [INFO] scout: already complete this cycle, skipping
+2026-12-20T17:47:23.863Z [INFO] resume: 43fd806236-p1-a0-fix: replayed from journal, not redone
+2026-12-20T17:47:24.286Z [INFO] gatekeeper: 43fd806236: reusing PR #2
+2026-12-20T17:47:26.208Z [INFO] sonar-scan: 43fd806236: scanning PR #2 (docs-drift/43fd806236 -> main)
+2026-12-20T17:47:52.740Z [INFO] sonar-scan: 43fd806236: scanner finished, analysis task AaKUkS2KmAPKbdyxrlxu
+2026-12-20T17:47:53.303Z [INFO] sonar: analysis task AaKUkS2KmAPKbdyxrlxu is IN_PROGRESS, polling again in 20s
+2026-12-20T17:48:13.872Z [INFO] gatekeeper: 43fd806236: PR #2 quality gate OK
+2026-12-20T17:48:16.532Z [INFO] gatekeeper: 43fd806236: merged PR #2
+2026-12-20T17:48:16.533Z [INFO] handoff: gatekeeper -> reporter: 43fd806236 merged as PR #2
+2026-12-20T17:48:18.951Z [INFO] fixer: 119495cd6d: running tirion on branch docs-drift/119495cd6d
+2026-12-20T17:48:45.514Z [INFO] handoff: fixer -> gatekeeper: 119495cd6d branch docs-drift/119495cd6d
+2026-12-20T17:48:49.352Z [INFO] gatekeeper: 119495cd6d: opened PR #3
+2026-12-20T17:48:51.489Z [INFO] sonar-scan: 119495cd6d: scanning PR #3 (docs-drift/119495cd6d -> main)
+2026-12-20T17:49:16.173Z [INFO] sonar-scan: 119495cd6d: scanner finished, analysis task AaKUknM2sHh71aiL2QyS
+2026-12-20T17:49:16.483Z [INFO] sonar: analysis task AaKUknM2sHh71aiL2QyS is IN_PROGRESS, polling again in 20s
+2026-12-20T17:49:37.227Z [INFO] gatekeeper: 119495cd6d: PR #3 quality gate OK
+2026-12-20T17:49:39.923Z [INFO] gatekeeper: 119495cd6d: merged PR #3
+2026-12-20T17:49:39.923Z [INFO] handoff: gatekeeper -> reporter: 119495cd6d merged as PR #3
+2026-12-20T17:49:42.281Z [INFO] fixer: c0d4220583: running tirion on branch docs-drift/c0d4220583
+2026-12-20T17:49:57.728Z [INFO] handoff: fixer -> gatekeeper: c0d4220583 branch docs-drift/c0d4220583
+2026-12-20T17:50:01.412Z [INFO] gatekeeper: c0d4220583: opened PR #4
+2026-12-20T17:50:03.533Z [INFO] sonar-scan: c0d4220583: scanning PR #4 (docs-drift/c0d4220583 -> main)
+2026-12-20T17:50:28.241Z [INFO] sonar-scan: c0d4220583: scanner finished, analysis task AaKUk4zZThlwnxbdT30U
+2026-12-20T17:50:28.563Z [INFO] sonar: analysis task AaKUk4zZThlwnxbdT30U is IN_PROGRESS, polling again in 20s
+2026-12-20T17:50:49.416Z [INFO] gatekeeper: c0d4220583: PR #4 quality gate OK
+2026-12-20T17:50:53.615Z [INFO] gatekeeper: c0d4220583: merged PR #4
+2026-12-20T17:50:53.615Z [INFO] handoff: gatekeeper -> reporter: c0d4220583 merged as PR #4
+2026-12-20T17:50:56.045Z [INFO] fixer: 0acdbe26e3: running tirion on branch docs-drift/0acdbe26e3
+2026-12-20T17:51:18.508Z [INFO] handoff: fixer -> gatekeeper: 0acdbe26e3 branch docs-drift/0acdbe26e3
+2026-12-20T17:51:22.490Z [INFO] gatekeeper: 0acdbe26e3: opened PR #5
+2026-12-20T17:51:24.855Z [INFO] sonar-scan: 0acdbe26e3: scanning PR #5 (docs-drift/0acdbe26e3 -> main)
+2026-12-20T17:51:52.300Z [INFO] sonar-scan: 0acdbe26e3: scanner finished, analysis task AaKUlNQ4shJW-WC6wPIf
+2026-12-20T17:51:52.802Z [INFO] sonar: analysis task AaKUlNQ4shJW-WC6wPIf is IN_PROGRESS, polling again in 20s
+2026-12-20T17:52:13.562Z [INFO] gatekeeper: 0acdbe26e3: PR #5 quality gate OK
+2026-12-20T17:52:16.486Z [INFO] gatekeeper: 0acdbe26e3: merged PR #5
+2026-12-20T17:52:16.486Z [INFO] handoff: gatekeeper -> reporter: 0acdbe26e3 merged as PR #5
+2026-12-20T17:52:18.840Z [INFO] fixer: c05b49780f: running tirion on branch docs-drift/c05b49780f
+2026-12-20T17:52:41.552Z [INFO] handoff: fixer -> gatekeeper: c05b49780f branch docs-drift/c05b49780f
+2026-12-20T17:52:41.725Z [ERROR] item: c05b49780f attempt 1/3: tirion made no changes
+2026-12-20T17:52:44.028Z [INFO] fixer: c05b49780f: running tirion on branch docs-drift/c05b49780f
+2026-12-20T17:53:02.879Z [INFO] handoff: fixer -> gatekeeper: c05b49780f branch docs-drift/c05b49780f
+2026-12-20T17:53:03.045Z [ERROR] item: c05b49780f attempt 2/3: tirion made no changes
+2026-12-20T17:53:05.166Z [INFO] fixer: c05b49780f: running tirion on branch docs-drift/c05b49780f
+2026-12-20T17:53:24.119Z [INFO] handoff: fixer -> gatekeeper: c05b49780f branch docs-drift/c05b49780f
+2026-12-20T17:53:24.282Z [ERROR] item: c05b49780f attempt 3/3: tirion made no changes
+2026-12-20T17:53:26.534Z [INFO] fixer: 34038e1a31: running tirion on branch docs-drift/34038e1a31
+2026-12-20T17:53:47.267Z [INFO] handoff: fixer -> gatekeeper: 34038e1a31 branch docs-drift/34038e1a31
+2026-12-20T17:53:51.563Z [INFO] gatekeeper: 34038e1a31: opened PR #6
+2026-12-20T17:53:53.633Z [INFO] sonar-scan: 34038e1a31: scanning PR #6 (docs-drift/34038e1a31 -> main)
+2026-12-20T17:54:24.126Z [INFO] sonar-scan: 34038e1a31: scanner finished, analysis task AaKUlyY0ThlwnxbdT37u
+2026-12-20T17:54:24.467Z [INFO] sonar: analysis task AaKUlyY0ThlwnxbdT37u is IN_PROGRESS, polling again in 20s
+2026-12-20T17:54:45.349Z [INFO] gatekeeper: 34038e1a31: PR #6 quality gate OK
+2026-12-20T17:54:48.006Z [INFO] gatekeeper: 34038e1a31: merged PR #6
+2026-12-20T17:54:48.006Z [INFO] handoff: gatekeeper -> reporter: 34038e1a31 merged as PR #6
+2026-12-20T17:54:50.650Z [INFO] fixer: 29be39ad17: running tirion on branch docs-drift/29be39ad17
+2026-12-20T17:55:13.152Z [INFO] handoff: fixer -> gatekeeper: 29be39ad17 branch docs-drift/29be39ad17
+2026-12-20T17:55:13.321Z [ERROR] item: 29be39ad17 attempt 1/3: tirion made no changes
+2026-12-20T17:55:15.643Z [INFO] fixer: 29be39ad17: running tirion on branch docs-drift/29be39ad17
+2026-12-20T17:55:38.590Z [INFO] handoff: fixer -> gatekeeper: 29be39ad17 branch docs-drift/29be39ad17
+2026-12-20T17:55:38.775Z [ERROR] item: 29be39ad17 attempt 2/3: tirion made no changes
+2026-12-20T17:55:40.920Z [INFO] fixer: 29be39ad17: running tirion on branch docs-drift/29be39ad17
+2026-12-20T17:56:02.768Z [INFO] handoff: fixer -> gatekeeper: 29be39ad17 branch docs-drift/29be39ad17
+2026-12-20T17:56:02.937Z [ERROR] item: 29be39ad17 attempt 3/3: tirion made no changes
+2026-12-20T17:56:02.942Z [INFO] handoff: scout -> reporter: cycle 1 finished
+2026-12-20T17:56:02.946Z [INFO] reporter: wrote D:\NightShift\night-shift-docs-drift\runs\report-2026-12-20.md
