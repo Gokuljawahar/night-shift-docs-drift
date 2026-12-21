@@ -45,6 +45,8 @@ Crash safety: state is saved atomically to `state/state.json` and each fix/gate 
 
 Tests: `npm test`.
 
+**Demo video (2:21):** https://youtu.be/D-BVjOHBMbk
+
 ## Proof: the overnight run
 
 The official run went from **2026-12-20 18:40 UTC to 2026-12-21 01:24 UTC (6 h 44 min)**, unattended, with `npm start -- --hours 7` from a clean state against the fork [Gokuljawahar/yargs](https://github.com/Gokuljawahar/yargs).
