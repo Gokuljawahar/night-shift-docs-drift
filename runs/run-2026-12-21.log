@@ -1,0 +1,231 @@
+2026-12-21T03:26:06.384Z [INFO] cycle: cycle 11 starting
+2026-12-21T03:26:10.109Z [INFO] handoff: scout -> fixer: 0c28dd1367 missing recurse behavior description in commandDir
+2026-12-21T03:26:10.110Z [INFO] scout: docs/api.md#1/6: 1 mismatches found, 1 new work items
+2026-12-21T03:26:10.918Z [INFO] handoff: scout -> fixer: 450303b7d4 Incorrect completion function signature in documentation
+2026-12-21T03:26:10.918Z [INFO] scout: docs/api.md#2/6: 1 mismatches found, 1 new work items
+2026-12-21T03:26:11.737Z [INFO] scout: docs/api.md#3/6: 1 mismatches found, 0 new work items
+2026-12-21T03:26:12.224Z [INFO] scout: docs/api.md#4/6: 0 mismatches found, 0 new work items
+2026-12-21T03:26:12.752Z [INFO] scout: docs/api.md#5/6: 0 mismatches found, 0 new work items
+2026-12-21T03:26:13.270Z [INFO] scout: docs/api.md#6/6: 0 mismatches found, 0 new work items
+2026-12-21T03:26:13.702Z [INFO] scout: README.md#1/13: 0 mismatches found, 0 new work items
+2026-12-21T03:26:14.125Z [INFO] scout: README.md#2/13: 0 mismatches found, 0 new work items
+2026-12-21T03:26:14.606Z [INFO] scout: README.md#3/13: 0 mismatches found, 0 new work items
+2026-12-21T03:26:15.128Z [INFO] scout: README.md#4/13: 0 mismatches found, 0 new work items
+2026-12-21T03:26:15.631Z [INFO] scout: README.md#5/13: 0 mismatches found, 0 new work items
+2026-12-21T03:26:16.038Z [INFO] scout: README.md#6/13: 0 mismatches found, 0 new work items
+2026-12-21T03:26:16.736Z [INFO] scout: README.md#7/13: 0 mismatches found, 0 new work items
+2026-12-21T03:26:17.574Z [INFO] scout: README.md#8/13: 0 mismatches found, 0 new work items
+2026-12-21T03:26:18.086Z [INFO] scout: README.md#9/13: 0 mismatches found, 0 new work items
+2026-12-21T03:26:18.535Z [INFO] scout: README.md#10/13: 0 mismatches found, 0 new work items
+2026-12-21T03:26:19.012Z [INFO] scout: README.md#11/13: 0 mismatches found, 0 new work items
+2026-12-21T03:26:19.823Z [INFO] scout: README.md#12/13: 0 mismatches found, 0 new work items
+2026-12-21T03:26:20.320Z [INFO] scout: README.md#13/13: 0 mismatches found, 0 new work items
+2026-12-21T03:26:20.779Z [INFO] scout: docs/advanced.md#1/27: 0 mismatches found, 0 new work items
+2026-12-21T03:26:21.259Z [INFO] scout: docs/advanced.md#2/27: 0 mismatches found, 0 new work items
+2026-12-21T03:26:21.768Z [INFO] scout: docs/advanced.md#3/27: 0 mismatches found, 0 new work items
+2026-12-21T03:26:22.183Z [INFO] scout: docs/advanced.md#4/27: 0 mismatches found, 0 new work items
+2026-12-21T03:26:22.794Z [INFO] scout: docs/advanced.md#5/27: 0 mismatches found, 0 new work items
+2026-12-21T03:26:23.268Z [INFO] scout: docs/advanced.md#6/27: 0 mismatches found, 0 new work items
+2026-12-21T03:26:23.733Z [INFO] scout: docs/advanced.md#7/27: 0 mismatches found, 0 new work items
+2026-12-21T03:26:24.227Z [INFO] scout: docs/advanced.md#8/27: 0 mismatches found, 0 new work items
+2026-12-21T03:26:24.642Z [INFO] scout: docs/advanced.md#9/27: 0 mismatches found, 0 new work items
+2026-12-21T03:26:25.150Z [INFO] scout: docs/advanced.md#10/27: 0 mismatches found, 0 new work items
+2026-12-21T03:26:26.088Z [INFO] scout: docs/advanced.md#11/27: 2 mismatches found, 0 new work items
+2026-12-21T03:26:26.537Z [INFO] scout: docs/advanced.md#12/27: 0 mismatches found, 0 new work items
+2026-12-21T03:26:26.993Z [INFO] scout: docs/advanced.md#13/27: 0 mismatches found, 0 new work items
+2026-12-21T03:26:27.578Z [INFO] scout: docs/advanced.md#14/27: 0 mismatches found, 0 new work items
+2026-12-21T03:26:28.015Z [INFO] scout: docs/advanced.md#15/27: 0 mismatches found, 0 new work items
+2026-12-21T03:26:28.691Z [INFO] scout: docs/advanced.md#16/27: 1 mismatches found, 0 new work items
+2026-12-21T03:26:29.207Z [INFO] scout: docs/advanced.md#17/27: 0 mismatches found, 0 new work items
+2026-12-21T03:26:29.633Z [INFO] scout: docs/advanced.md#18/27: 0 mismatches found, 0 new work items
+2026-12-21T03:26:30.375Z [INFO] scout: docs/advanced.md#19/27: 0 mismatches found, 0 new work items
+2026-12-21T03:26:30.855Z [INFO] scout: docs/advanced.md#20/27: 0 mismatches found, 0 new work items
+2026-12-21T03:26:31.313Z [INFO] scout: docs/advanced.md#21/27: 0 mismatches found, 0 new work items
+2026-12-21T03:26:31.705Z [INFO] scout: docs/advanced.md#22/27: 0 mismatches found, 0 new work items
+2026-12-21T03:26:32.085Z [INFO] scout: docs/advanced.md#23/27: 0 mismatches found, 0 new work items
+2026-12-21T03:26:32.523Z [INFO] scout: docs/advanced.md#24/27: 0 mismatches found, 0 new work items
+2026-12-21T03:26:33.039Z [INFO] scout: docs/advanced.md#25/27: 0 mismatches found, 0 new work items
+2026-12-21T03:26:33.460Z [INFO] scout: docs/advanced.md#26/27: 0 mismatches found, 0 new work items
+2026-12-21T03:26:34.248Z [INFO] scout: docs/advanced.md#27/27: 0 mismatches found, 0 new work items
+2026-12-21T03:26:34.982Z [INFO] scout: docs/browser.md#1/1: 0 mismatches found, 0 new work items
+2026-12-21T03:26:35.445Z [INFO] scout: docs/examples.md#1/12: 0 mismatches found, 0 new work items
+2026-12-21T03:26:35.922Z [INFO] scout: docs/examples.md#2/12: 0 mismatches found, 0 new work items
+2026-12-21T03:26:36.414Z [INFO] scout: docs/examples.md#3/12: 0 mismatches found, 0 new work items
+2026-12-21T03:26:36.844Z [INFO] scout: docs/examples.md#4/12: 0 mismatches found, 0 new work items
+2026-12-21T03:26:37.645Z [INFO] scout: docs/examples.md#5/12: 0 mismatches found, 0 new work items
+2026-12-21T03:26:38.273Z [INFO] scout: docs/examples.md#6/12: 0 mismatches found, 0 new work items
+2026-12-21T03:26:38.975Z [INFO] scout: docs/examples.md#7/12: 0 mismatches found, 0 new work items
+2026-12-21T03:26:39.598Z [INFO] scout: docs/examples.md#8/12: 0 mismatches found, 0 new work items
+2026-12-21T03:26:40.202Z [INFO] scout: docs/examples.md#9/12: 0 mismatches found, 0 new work items
+2026-12-21T03:26:40.714Z [INFO] scout: docs/examples.md#10/12: 0 mismatches found, 0 new work items
+2026-12-21T03:26:41.234Z [INFO] scout: docs/examples.md#11/12: 0 mismatches found, 0 new work items
+2026-12-21T03:26:41.631Z [INFO] scout: docs/examples.md#12/12: 0 mismatches found, 0 new work items
+2026-12-21T03:26:42.352Z [INFO] scout: docs/release-policy.md#1/1: 0 mismatches found, 0 new work items
+2026-12-21T03:26:42.900Z [INFO] scout: docs/tricks.md#1/1: 0 mismatches found, 0 new work items
+2026-12-21T03:26:43.339Z [INFO] scout: docs/typescript.md#1/3: 0 mismatches found, 0 new work items
+2026-12-21T03:26:43.757Z [INFO] scout: docs/typescript.md#2/3: 0 mismatches found, 0 new work items
+2026-12-21T03:26:44.176Z [INFO] scout: docs/typescript.md#3/3: 0 mismatches found, 0 new work items
+2026-12-21T03:26:45.526Z [INFO] scout: code:lib/completion.ts#1/1: 2 mismatches found, 0 new work items
+2026-12-21T03:26:48.898Z [INFO] scout: code:lib/typings/common-types.ts#1/1: 4 mismatches found, 0 new work items
+2026-12-21T03:26:52.547Z [INFO] scout: code:lib/typings/yargs-parser-types.ts#1/1: 3 mismatches found, 0 new work items
+2026-12-21T03:26:53.875Z [INFO] scout: code:lib/usage.ts#1/1: 2 mismatches found, 0 new work items
+2026-12-21T03:26:55.510Z [INFO] scout: code:lib/validation.ts#1/1: 3 mismatches found, 0 new work items
+2026-12-21T03:26:56.995Z [INFO] scout: code:lib/yargs-factory.ts#1/1: 1 mismatches found, 0 new work items
+2026-12-21T03:26:59.194Z [INFO] fixer: 0c28dd1367: running tirion on branch docs-drift/0c28dd1367
+2026-12-21T03:27:19.597Z [INFO] handoff: fixer -> gatekeeper: 0c28dd1367 branch docs-drift/0c28dd1367
+2026-12-21T03:27:24.068Z [INFO] gatekeeper: 0c28dd1367: opened PR #81
+2026-12-21T03:27:26.207Z [INFO] sonar-scan: 0c28dd1367: scanning PR #81 (docs-drift/0c28dd1367 -> main)
+2026-12-21T03:28:04.254Z [INFO] sonar-scan: 0c28dd1367: scanner finished, analysis task AaKWpFPuWjjalCENIrIt
+2026-12-21T03:28:05.007Z [INFO] gatekeeper: 0c28dd1367: PR #81 quality gate OK
+2026-12-21T03:28:07.547Z [INFO] gatekeeper: 0c28dd1367: merged PR #81
+2026-12-21T03:28:07.548Z [INFO] handoff: gatekeeper -> reporter: 0c28dd1367 merged as PR #81
+2026-12-21T03:28:10.121Z [INFO] fixer: 450303b7d4: running tirion on branch docs-drift/450303b7d4
+2026-12-21T03:28:28.148Z [INFO] handoff: fixer -> gatekeeper: 450303b7d4 branch docs-drift/450303b7d4
+2026-12-21T03:28:29.679Z [ERROR] item: 450303b7d4 attempt 1/3: tirion made no changes but the mismatch still exists
+2026-12-21T03:28:31.935Z [INFO] fixer: 450303b7d4: running tirion on branch docs-drift/450303b7d4
+2026-12-21T03:28:50.522Z [INFO] handoff: fixer -> gatekeeper: 450303b7d4 branch docs-drift/450303b7d4
+2026-12-21T03:28:51.896Z [ERROR] item: 450303b7d4 attempt 2/3: tirion made no changes but the mismatch still exists
+2026-12-21T03:28:54.162Z [INFO] fixer: 450303b7d4: running tirion on branch docs-drift/450303b7d4
+2026-12-21T03:29:13.909Z [INFO] handoff: fixer -> gatekeeper: 450303b7d4 branch docs-drift/450303b7d4
+2026-12-21T03:29:15.236Z [ERROR] item: 450303b7d4 attempt 3/3: tirion made no changes but the mismatch still exists
+2026-12-21T03:29:15.244Z [INFO] handoff: scout -> reporter: cycle 11 finished
+2026-12-21T03:29:15.249Z [INFO] reporter: wrote D:\NightShift\night-shift-docs-drift\runs\report-2026-12-21.md
+2026-12-21T03:32:47.683Z [INFO] cycle: cycle 12 starting
+2026-12-21T03:32:51.213Z [INFO] handoff: scout -> fixer: c5072e340c Missing deprecated property for command modules
+2026-12-21T03:32:51.214Z [INFO] scout: docs/api.md#1/6: 2 mismatches found, 1 new work items
+2026-12-21T03:32:52.332Z [INFO] handoff: scout -> fixer: b6a1428d8c Missing deprecated property description
+2026-12-21T03:32:52.333Z [INFO] scout: docs/api.md#2/6: 2 mismatches found, 1 new work items
+2026-12-21T03:32:52.839Z [INFO] scout: docs/api.md#3/6: 0 mismatches found, 0 new work items
+2026-12-21T03:32:53.322Z [INFO] scout: docs/api.md#4/6: 0 mismatches found, 0 new work items
+2026-12-21T03:32:54.156Z [INFO] scout: docs/api.md#5/6: 3 mismatches found, 0 new work items
+2026-12-21T03:32:55.192Z [INFO] scout: docs/api.md#6/6: 1 mismatches found, 0 new work items
+2026-12-21T03:32:56.074Z [INFO] scout: README.md#1/13: 0 mismatches found, 0 new work items
+2026-12-21T03:32:56.502Z [INFO] scout: README.md#2/13: 0 mismatches found, 0 new work items
+2026-12-21T03:32:56.996Z [INFO] scout: README.md#3/13: 0 mismatches found, 0 new work items
+2026-12-21T03:32:57.447Z [INFO] scout: README.md#4/13: 0 mismatches found, 0 new work items
+2026-12-21T03:32:57.620Z [WARN] resume: recovered from an unfinished previous run
+2026-12-21T03:32:57.630Z [INFO] cycle: cycle 12 starting
+2026-12-21T03:32:58.059Z [INFO] scout: README.md#5/13: 0 mismatches found, 0 new work items
+2026-12-21T03:32:58.466Z [INFO] scout: README.md#6/13: 0 mismatches found, 0 new work items
+2026-12-21T03:32:59.118Z [INFO] scout: README.md#7/13: 0 mismatches found, 0 new work items
+2026-12-21T03:32:59.707Z [INFO] scout: README.md#8/13: 0 mismatches found, 0 new work items
+2026-12-21T03:32:59.771Z [INFO] scout: docs/api.md: already scanned, skipping
+2026-12-21T03:33:00.487Z [INFO] scout: README.md#5/13: 0 mismatches found, 0 new work items
+2026-12-21T03:33:00.513Z [INFO] scout: README.md#9/13: 0 mismatches found, 0 new work items
+2026-12-21T03:33:01.031Z [INFO] scout: README.md#6/13: 0 mismatches found, 0 new work items
+2026-12-21T03:33:01.227Z [INFO] scout: README.md#10/13: 0 mismatches found, 0 new work items
+2026-12-21T03:33:01.543Z [INFO] scout: README.md#7/13: 0 mismatches found, 0 new work items
+2026-12-21T03:33:01.654Z [INFO] scout: README.md#11/13: 0 mismatches found, 0 new work items
+2026-12-21T03:33:02.174Z [INFO] scout: README.md#8/13: 0 mismatches found, 0 new work items
+2026-12-21T03:33:02.198Z [INFO] scout: README.md#12/13: 0 mismatches found, 0 new work items
+2026-12-21T03:33:02.681Z [INFO] scout: README.md#13/13: 0 mismatches found, 0 new work items
+2026-12-21T03:33:02.871Z [INFO] scout: README.md#9/13: 0 mismatches found, 0 new work items
+2026-12-21T03:33:03.177Z [INFO] scout: docs/advanced.md#1/27: 0 mismatches found, 0 new work items
+2026-12-21T03:33:03.499Z [INFO] scout: README.md#10/13: 0 mismatches found, 0 new work items
+2026-12-21T03:33:03.692Z [INFO] scout: docs/advanced.md#2/27: 0 mismatches found, 0 new work items
+2026-12-21T03:33:04.103Z [INFO] scout: README.md#11/13: 0 mismatches found, 0 new work items
+2026-12-21T03:33:04.218Z [INFO] scout: docs/advanced.md#3/27: 0 mismatches found, 0 new work items
+2026-12-21T03:33:04.717Z [INFO] scout: README.md#12/13: 0 mismatches found, 0 new work items
+2026-12-21T03:33:04.917Z [INFO] scout: docs/advanced.md#4/27: 0 mismatches found, 0 new work items
+2026-12-21T03:33:05.228Z [INFO] scout: README.md#13/13: 0 mismatches found, 0 new work items
+2026-12-21T03:33:05.379Z [INFO] scout: docs/advanced.md#5/27: 0 mismatches found, 0 new work items
+2026-12-21T03:33:05.788Z [INFO] scout: docs/advanced.md#1/27: 0 mismatches found, 0 new work items
+2026-12-21T03:33:05.844Z [INFO] scout: docs/advanced.md#6/27: 0 mismatches found, 0 new work items
+2026-12-21T03:33:06.352Z [INFO] scout: docs/advanced.md#7/27: 0 mismatches found, 0 new work items
+2026-12-21T03:33:06.356Z [INFO] scout: docs/advanced.md#2/27: 0 mismatches found, 0 new work items
+2026-12-21T03:33:06.785Z [INFO] scout: docs/advanced.md#3/27: 0 mismatches found, 0 new work items
+2026-12-21T03:33:06.841Z [INFO] scout: docs/advanced.md#8/27: 0 mismatches found, 0 new work items
+2026-12-21T03:33:07.201Z [INFO] scout: docs/advanced.md#4/27: 0 mismatches found, 0 new work items
+2026-12-21T03:33:07.380Z [INFO] scout: docs/advanced.md#9/27: 0 mismatches found, 0 new work items
+2026-12-21T03:33:07.689Z [INFO] scout: docs/advanced.md#5/27: 0 mismatches found, 0 new work items
+2026-12-21T03:33:08.197Z [INFO] scout: docs/advanced.md#6/27: 0 mismatches found, 0 new work items
+2026-12-21T03:33:08.442Z [INFO] scout: docs/advanced.md#10/27: 2 mismatches found, 0 new work items
+2026-12-21T03:33:08.710Z [INFO] scout: docs/advanced.md#7/27: 0 mismatches found, 0 new work items
+2026-12-21T03:33:08.912Z [INFO] scout: docs/advanced.md#11/27: 0 mismatches found, 0 new work items
+2026-12-21T03:33:09.187Z [INFO] scout: docs/advanced.md#8/27: 0 mismatches found, 0 new work items
+2026-12-21T03:33:09.451Z [INFO] scout: docs/advanced.md#12/27: 0 mismatches found, 0 new work items
+2026-12-21T03:33:09.677Z [INFO] scout: docs/advanced.md#9/27: 0 mismatches found, 0 new work items
+2026-12-21T03:33:10.036Z [INFO] scout: docs/advanced.md#13/27: 0 mismatches found, 0 new work items
+2026-12-21T03:33:10.132Z [INFO] scout: docs/advanced.md#10/27: 0 mismatches found, 0 new work items
+2026-12-21T03:33:10.655Z [INFO] scout: docs/advanced.md#14/27: 0 mismatches found, 0 new work items
+2026-12-21T03:33:11.005Z [INFO] handoff: scout -> fixer: 8a35d910ab commandDir include/exclude option description
+2026-12-21T03:33:11.006Z [INFO] scout: docs/advanced.md#11/27: 1 mismatches found, 1 new work items
+2026-12-21T03:33:11.274Z [INFO] scout: docs/advanced.md#15/27: 0 mismatches found, 0 new work items
+2026-12-21T03:33:11.476Z [INFO] scout: docs/advanced.md#12/27: 0 mismatches found, 0 new work items
+2026-12-21T03:33:11.971Z [INFO] scout: docs/advanced.md#13/27: 0 mismatches found, 0 new work items
+2026-12-21T03:33:12.188Z [INFO] scout: docs/advanced.md#16/27: 1 mismatches found, 0 new work items
+2026-12-21T03:33:12.498Z [INFO] scout: docs/advanced.md#14/27: 0 mismatches found, 0 new work items
+2026-12-21T03:33:12.801Z [INFO] scout: docs/advanced.md#17/27: 0 mismatches found, 0 new work items
+2026-12-21T03:33:13.216Z [INFO] scout: docs/advanced.md#15/27: 0 mismatches found, 0 new work items
+2026-12-21T03:33:13.317Z [INFO] scout: docs/advanced.md#18/27: 0 mismatches found, 0 new work items
+2026-12-21T03:33:13.931Z [INFO] scout: docs/advanced.md#19/27: 0 mismatches found, 0 new work items
+2026-12-21T03:33:13.955Z [INFO] scout: docs/advanced.md#16/27: 0 mismatches found, 0 new work items
+2026-12-21T03:33:14.444Z [INFO] scout: docs/advanced.md#20/27: 0 mismatches found, 0 new work items
+2026-12-21T03:33:14.646Z [INFO] scout: docs/advanced.md#17/27: 0 mismatches found, 0 new work items
+2026-12-21T03:33:15.265Z [INFO] scout: docs/advanced.md#21/27: 1 mismatches found, 0 new work items
+2026-12-21T03:33:15.366Z [INFO] scout: docs/advanced.md#18/27: 0 mismatches found, 0 new work items
+2026-12-21T03:33:15.977Z [INFO] scout: docs/advanced.md#22/27: 0 mismatches found, 0 new work items
+2026-12-21T03:33:15.979Z [INFO] scout: docs/advanced.md#19/27: 0 mismatches found, 0 new work items
+2026-12-21T03:33:16.492Z [INFO] scout: docs/advanced.md#20/27: 0 mismatches found, 0 new work items
+2026-12-21T03:33:17.200Z [INFO] scout: docs/advanced.md#23/27: 1 mismatches found, 0 new work items
+2026-12-21T03:33:17.656Z [INFO] scout: docs/advanced.md#21/27: 1 mismatches found, 0 new work items
+2026-12-21T03:33:18.129Z [INFO] scout: docs/advanced.md#24/27: 1 mismatches found, 0 new work items
+2026-12-21T03:33:18.182Z [INFO] scout: docs/advanced.md#22/27: 0 mismatches found, 0 new work items
+2026-12-21T03:33:18.542Z [INFO] scout: docs/advanced.md#25/27: 0 mismatches found, 0 new work items
+2026-12-21T03:33:18.950Z [INFO] scout: docs/advanced.md#23/27: 0 mismatches found, 0 new work items
+2026-12-21T03:33:19.325Z [INFO] scout: docs/advanced.md#26/27: 0 mismatches found, 0 new work items
+2026-12-21T03:33:19.723Z [INFO] scout: docs/advanced.md#24/27: 1 mismatches found, 0 new work items
+2026-12-21T03:33:20.064Z [INFO] scout: docs/advanced.md#27/27: 0 mismatches found, 0 new work items
+2026-12-21T03:33:20.281Z [INFO] scout: docs/advanced.md#25/27: 0 mismatches found, 0 new work items
+2026-12-21T03:33:20.895Z [INFO] scout: docs/advanced.md#26/27: 0 mismatches found, 0 new work items
+2026-12-21T03:33:20.895Z [INFO] scout: docs/browser.md#1/1: 0 mismatches found, 0 new work items
+2026-12-21T03:33:20.906Z [ERROR] run: ENOENT: no such file or directory, rename 'D:\NightShift\night-shift-docs-drift\state\state.json.tmp' -> 'D:\NightShift\night-shift-docs-drift\state\state.json'
+2026-12-21T03:33:20.910Z [INFO] handoff: scout -> reporter: cycle 12 finished
+2026-12-21T03:33:20.912Z [INFO] reporter: wrote D:\NightShift\night-shift-docs-drift\runs\report-2026-12-21.md
+2026-12-21T03:33:21.642Z [INFO] scout: docs/examples.md#1/12: 0 mismatches found, 0 new work items
+2026-12-21T03:33:22.047Z [INFO] scout: docs/examples.md#2/12: 0 mismatches found, 0 new work items
+2026-12-21T03:33:22.547Z [INFO] scout: docs/examples.md#3/12: 0 mismatches found, 0 new work items
+2026-12-21T03:33:23.142Z [INFO] scout: docs/examples.md#4/12: 0 mismatches found, 0 new work items
+2026-12-21T03:33:23.953Z [INFO] scout: docs/examples.md#5/12: 0 mismatches found, 0 new work items
+2026-12-21T03:33:24.362Z [INFO] scout: docs/examples.md#6/12: 0 mismatches found, 0 new work items
+2026-12-21T03:33:24.989Z [INFO] scout: docs/examples.md#7/12: 0 mismatches found, 0 new work items
+2026-12-21T03:33:25.605Z [INFO] scout: docs/examples.md#8/12: 0 mismatches found, 0 new work items
+2026-12-21T03:33:26.016Z [INFO] scout: docs/examples.md#9/12: 0 mismatches found, 0 new work items
+2026-12-21T03:33:26.831Z [INFO] scout: docs/examples.md#10/12: 1 mismatches found, 0 new work items
+2026-12-21T03:33:27.345Z [INFO] scout: docs/examples.md#11/12: 0 mismatches found, 0 new work items
+2026-12-21T03:33:27.915Z [INFO] scout: docs/examples.md#12/12: 0 mismatches found, 0 new work items
+2026-12-21T03:33:28.370Z [INFO] scout: docs/release-policy.md#1/1: 0 mismatches found, 0 new work items
+2026-12-21T03:33:28.862Z [INFO] scout: docs/tricks.md#1/1: 0 mismatches found, 0 new work items
+2026-12-21T03:33:29.343Z [INFO] scout: docs/typescript.md#1/3: 0 mismatches found, 0 new work items
+2026-12-21T03:33:30.109Z [INFO] scout: docs/typescript.md#2/3: 1 mismatches found, 0 new work items
+2026-12-21T03:33:30.598Z [INFO] scout: docs/typescript.md#3/3: 0 mismatches found, 0 new work items
+2026-12-21T03:33:32.368Z [INFO] scout: code:lib/completion.ts#1/1: 3 mismatches found, 0 new work items
+2026-12-21T03:33:34.153Z [INFO] scout: code:lib/typings/common-types.ts#1/1: 3 mismatches found, 0 new work items
+2026-12-21T03:33:34.889Z [INFO] scout: code:lib/typings/yargs-parser-types.ts#1/1: 1 mismatches found, 0 new work items
+2026-12-21T03:33:36.593Z [INFO] scout: code:lib/usage.ts#1/1: 2 mismatches found, 0 new work items
+2026-12-21T03:33:39.529Z [INFO] scout: code:lib/validation.ts#1/1: 2 mismatches found, 0 new work items
+2026-12-21T03:33:40.878Z [INFO] scout: code:lib/yargs-factory.ts#1/1: 0 mismatches found, 0 new work items
+2026-12-21T03:33:43.272Z [INFO] fixer: c5072e340c: running tirion on branch docs-drift/c5072e340c
+2026-12-21T03:34:02.418Z [INFO] handoff: fixer -> gatekeeper: c5072e340c branch docs-drift/c5072e340c
+2026-12-21T03:34:25.134Z [WARN] resume: recovered from an unfinished previous run
+2026-12-21T03:34:25.144Z [INFO] cycle: cycle 12 starting
+2026-12-21T03:34:27.149Z [INFO] scout: already complete this cycle, skipping
+2026-12-21T03:34:27.154Z [INFO] resume: c5072e340c-p1-a0-fix: replayed from journal, not redone
+2026-12-21T03:34:27.935Z [ERROR] item: c5072e340c attempt 1/3: tirion made no changes but the mismatch still exists
+2026-12-21T03:34:30.046Z [INFO] fixer: c5072e340c: running tirion on branch docs-drift/c5072e340c
+2026-12-21T03:34:45.616Z [INFO] handoff: fixer -> gatekeeper: c5072e340c branch docs-drift/c5072e340c
+2026-12-21T03:34:46.545Z [ERROR] item: c5072e340c attempt 2/3: tirion made no changes but the mismatch still exists
+2026-12-21T03:34:48.806Z [INFO] fixer: c5072e340c: running tirion on branch docs-drift/c5072e340c
+2026-12-21T03:35:04.476Z [INFO] handoff: fixer -> gatekeeper: c5072e340c branch docs-drift/c5072e340c
+2026-12-21T03:35:05.453Z [ERROR] item: c5072e340c attempt 3/3: tirion made no changes but the mismatch still exists
+2026-12-21T03:35:07.750Z [INFO] fixer: b6a1428d8c: running tirion on branch docs-drift/b6a1428d8c
+2026-12-21T03:35:29.879Z [INFO] handoff: fixer -> gatekeeper: b6a1428d8c branch docs-drift/b6a1428d8c
+2026-12-21T03:35:31.575Z [ERROR] item: b6a1428d8c attempt 1/3: tirion made no changes but the mismatch still exists
+2026-12-21T03:35:34.057Z [INFO] fixer: b6a1428d8c: running tirion on branch docs-drift/b6a1428d8c
+2026-12-21T03:35:53.628Z [INFO] handoff: fixer -> gatekeeper: b6a1428d8c branch docs-drift/b6a1428d8c
+2026-12-21T03:35:54.964Z [ERROR] item: b6a1428d8c attempt 2/3: tirion made no changes but the mismatch still exists
+2026-12-21T03:35:57.337Z [INFO] fixer: b6a1428d8c: running tirion on branch docs-drift/b6a1428d8c
+2026-12-21T03:36:15.480Z [INFO] handoff: fixer -> gatekeeper: b6a1428d8c branch docs-drift/b6a1428d8c
+2026-12-21T03:36:17.033Z [ERROR] item: b6a1428d8c attempt 3/3: tirion made no changes but the mismatch still exists
+2026-12-21T03:36:17.040Z [INFO] handoff: scout -> reporter: cycle 12 finished
+2026-12-21T03:36:17.047Z [INFO] reporter: wrote D:\NightShift\night-shift-docs-drift\runs\report-2026-12-21.md
