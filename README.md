@@ -45,6 +45,25 @@ Crash safety: state is saved atomically to `state/state.json` and each fix/gate 
 
 Tests: `npm test`.
 
+## Proof: the overnight run
+
+The official run went from **2026-12-20 18:40 UTC to 2026-12-21 01:24 UTC (6 h 44 min)**, unattended, with `npm start -- --hours 7` from a clean state against the fork [Gokuljawahar/yargs](https://github.com/Gokuljawahar/yargs).
+
+| | |
+|---|---|
+| Run log (unedited) | [`runs/run-2026-12-20.log`](runs/run-2026-12-20.log): the official run starts at the line `2026-12-20T18:40:04.766Z [INFO] cycle: cycle 1 starting, deadline 2026-12-21T01:40:04.763Z` (lines before it are the 20 Dec test runs) |
+| Morning report | [`runs/report-2026-12-21.md`](runs/report-2026-12-21.md) |
+| Cycles | 10 (30-minute pause between cycles; the run stopped on its own when another cycle would pass the deadline) |
+| Drift items found | 100 |
+| PRs merged | 65 on GitHub ([#16 to #80](https://github.com/Gokuljawahar/yargs/pulls?q=is%3Apr+is%3Amerged)), each merged only after its SonarQube quality gate passed |
+| Already fixed on recheck | 16 (skipped, not redone) |
+| Failed | 18 (listed in the report with their reasons) |
+| Crashes | 0 |
+
+**Pull-the-plug test.** The process was killed mid-run during testing (including during a quality-gate wait) and restarted: finished steps were replayed from the journal, not redone. These runs are in the same log, before the official run.
+
+**Code quality.** This repo's SonarQube Cloud quality gate (Sonar way) passes on `main`: [Gokuljawahar_night-shift-docs-drift](https://sonarcloud.io/summary/overall?id=Gokuljawahar_night-shift-docs-drift&branch=main).
+
 ## AI tools used
 
 - Tirion (main coding agent)
